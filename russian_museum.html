@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.20/fullpage.min.js"></script>
+    <script src="js/scripts.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.20/fullpage.min.css" />
+    <title>Елизавета Стихеева — методист онлайн-обучения</title>
+</head>
+<body>
+    <div class="menu-bar">
+        <a href="index.html" data-page="home">Главная</a>
+        <a href="simpleone.html" data-page="simpleone">SimpleOne</a>
+        <a href="russian_museum.html" data-page="russianmuseum">Русский музей</a>
+        <a href="flowers.html" data-page="liscoon">Продажа цветов</a>
+    </div>
+
+<!-- Страница Русский музей -->
+<div id="russianmuseum" class="page active">
+    
+    <!-- Шапка с описанием проекта -->
+    <div class="block-white">
+        <div class="container">
+            <div class="hero">
+                <h1 style="font-size: 4rem;">Русский музей</h1>
+                <div class="hero-tag">редизайн сайта</div>
+                <div class="hero-description">
+                    Проект по редизайну сайта Русского музея. Разработка концепции, проектирование структуры, 
+                    дизайн ключевых страниц и адаптивная вёрстка.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+
+    .block-white {
+            padding: 4rem 2rem !important;
+        }
+        
+        /* Адаптивность как у block-black в simpleone */
+        @media (max-width: 768px) {
+            .block-white {
+                padding: 2rem 20px !important;
+            }
+        }
+        
+
+@media (max-width: 768px) {
+    /* Для блоков, которые не в courses-container */
+    .container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .museum-swiper-container .museum-section{
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+}
+
+        /* Стили для слайдера */
+        .museum-swiper-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+        
+        .museum-swiper-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Класс блокировки - отключаем прокрутку */
+        .museum-swiper-container.scroll-locked {
+            overflow-y: hidden !important;
+        }
+        
+        .museum-swiper-container .museum-section {
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .museum-swiper-container .museum-section:nth-child(odd) { 
+            background: #f5f5f7; 
+        }
+        .museum-swiper-container .museum-section:nth-child(even) { 
+            background: #ffffff; 
+        }
+        
+        /* Стили для видео-демонстраций */
+        .demo-video {
+            width: 80%;
+            border-radius: 20px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Точки навигации - по умолчанию видны */
+        .russian-museum-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 100;
+        }
+        
+        .russian-museum-dots .museum-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .russian-museum-dots .museum-dot.active {
+            background: #EE7290;
+            transform: scale(1.5);
+        }
+        
+        /* Визуальный индикатор состояния (для отладки) */
+        .unlock-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            z-index: 1000;
+            font-family: monospace;
+            pointer-events: none;
+        }
+        
+        /* ========== АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ (менее 768px) ========== */
+        
+        /* Для устройств меньше 768px - отключаем механизм слайдов */
+        @media (max-width: 768px) {
+            /* Уменьшаем padding карточек */
+            .museum-section [style*="background: #f8f9fa; border-radius: 20px; padding: 1.5rem"] {
+                padding: 0.8rem !important;
+                border-radius: 14px !important;
+            }
+
+            /* Уменьшаем шрифт заголовков внутри карточек */
+            .museum-section [style*="font-weight: 700; font-size: 1rem"] {
+                font-size: 1rem !important;
+            }
+
+            /* Уменьшаем шрифт пунктов списка */
+            .museum-section [style*="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0; color: #555"] {
+                padding: 0.4rem 0 !important;
+                font-size: 0.85rem !important;
+            }
+
+            /* Уменьшаем шрифт пунктов списка */
+            .museum-section [style*="padding: 0.5rem 0; color: #555"] {
+                padding: 0.4rem 0 !important;
+                font-size: 0.85rem !important;
+            }
+            
+            /* Отключаем scroll-snap и фиксированную высоту */
+            .museum-swiper-container {
+                height: auto !important;
+                overflow-y: visible !important;
+                scroll-snap-type: none !important;
+                scroll-behavior: auto !important;
+            }
+            
+            /* Отключаем блокировку прокрутки */
+            .museum-swiper-container.scroll-locked {
+                overflow-y: visible !important;
+            }
+            
+            /* Секции становятся обычными блоками без прилипания */
+            .museum-swiper-container .museum-section {
+                scroll-snap-align: none !important;
+                min-height: auto !important;
+            }
+            
+            /* Скрываем точки навигации */
+            .russian-museum-dots {
+                display: none !important;
+            }
+            
+            /* Видео на всю ширину */
+            .demo-video {
+                width: 100%;
+                border-radius: 16px;
+            }
+            
+            /* Уменьшаем заголовок в шапке */
+            .hero h1 {
+                font-size: 2.5rem !important;
+            }
+        }
+        
+        /* Мобильные телефоны (до 600px) */
+        @media (max-width: 600px) {
+
+            .demo-video {
+                border-radius: 12px;
+            }
+            
+            /* Заголовки */
+            .museum-section [style*="font-size: 2.5rem"] {
+                font-size: 1.8rem !important;
+            }
+            
+            .museum-section [style*="font-size: 2.8rem"] {
+                font-size: 2rem !important;
+            }
+            
+            /* Текст */
+            .museum-section [style*="font-size: 1rem"] {
+                font-size: 0.9rem !important;
+            }
+            
+            /* Сетки с auto-fit - делаем одну колонку */
+            .museum-section [style*="display: grid"][style*="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))"] {
+                grid-template-columns: 1fr !important;
+                gap: 0.8rem !important;
+            }
+            
+            .museum-section [style*="display: grid"] {
+                gap: 0.8rem !important;
+            }
+            
+            /* Левая и правая колонки в дизайн-концепции */
+            .museum-section [style*="grid-template-columns: 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem !important;
+            }
+            
+            /* Типографика */
+            .museum-section [style*="font-size: 50px"] {
+                font-size: 32px !important;
+            }
+            
+            .museum-section [style*="font-size: 45px"] {
+                font-size: 28px !important;
+            }
+            
+            .museum-section [style*="font-size: 30px"] {
+                font-size: 22px !important;
+            }
+            
+            .museum-section [style*="font-size: 25px"] {
+                font-size: 18px !important;
+            }
+            
+            /* Цветовые квадраты */
+            .museum-section [style*="width: 70px; height: 70px"] {
+                width: 45px !important;
+                height: 45px !important;
+            }
+            
+            /* Карточки */
+            .museum-section [style*="background: #f8f9fa; border-radius: 20px; padding: 1.5rem"] {
+                padding: 1rem !important;
+            }
+        }
+        
+        /* Очень маленькие телефоны (300-400px) */
+        @media (max-width: 480px) {
+
+            .demo-video {
+                border-radius: 8px;
+            }
+            
+            .museum-section [style*="font-size: 2.5rem"] {
+                font-size: 1.5rem !important;
+            }
+            
+            .museum-section [style*="font-size: 2.8rem"] {
+                font-size: 1.6rem !important;
+            }
+            
+            .museum-section [style*="font-size: 0.85rem"] {
+                font-size: 0.75rem !important;
+            }
+            
+            .museum-section [style*="display: grid"][style*="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))"] {
+                gap: 0.6rem !important;
+            }
+            
+            .museum-section [style*="display: grid"] {
+                gap: 0.6rem !important;
+            }
+            
+            .museum-section [style*="background: #f8f9fa; border-radius: 20px; padding: 1.5rem"] {
+                padding: 0.8rem !important;
+                border-radius: 14px !important;
+            }
+            
+            .museum-section [style*="font-size: 50px"] {
+                font-size: 26px !important;
+            }
+            
+            .museum-section [style*="font-size: 45px"] {
+                font-size: 22px !important;
+            }
+            
+            .museum-section [style*="font-size: 30px"] {
+                font-size: 18px !important;
+            }
+            
+            .museum-section [style*="font-size: 25px"] {
+                font-size: 15px !important;
+            }
+            
+            .museum-section [style*="width: 70px; height: 70px"] {
+                width: 35px !important;
+                height: 35px !important;
+                border-radius: 8px !important;
+            }
+            
+            .museum-section [style*="gap: 1.5rem"] {
+                gap: 0.8rem !important;
+            }
+            
+            .museum-section [style*="gap: 3rem"] {
+                gap: 1.2rem !important;
+            }
+            
+            .museum-section input, 
+            .museum-section button {
+                font-size: 0.75rem !important;
+                padding: 8px 12px !important;
+            }
+        }
+        
+        /* Для iPhone SE и очень узких экранов */
+        @media (max-width: 380px) {
+            
+            .demo-video {
+                border-radius: 6px;
+            }
+            
+            .museum-section [style*="font-size: 2.5rem"] {
+                font-size: 1.3rem !important;
+            }
+            
+            .museum-section [style*="font-size: 2.8rem"] {
+                font-size: 1.4rem !important;
+            }
+            
+            .museum-section [style*="font-size: 1rem"] {
+                font-size: 0.75rem !important;
+            }
+            
+            .museum-section [style*="display: grid"][style*="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))"] {
+                gap: 0.5rem !important;
+            }
+            
+            .museum-section [style*="display: grid"] {
+                gap: 0.5rem !important;
+            }
+            
+            .museum-section [style*="background: #f8f9fa; border-radius: 20px; padding: 1.5rem"] {
+                padding: 0.6rem !important;
+                border-radius: 10px !important;
+            }
+            
+            .museum-section [style*="width: 70px; height: 70px"] {
+                width: 30px !important;
+                height: 30px !important;
+                border-radius: 6px !important;
+            }
+        }
+
+                /* ========== МЕДИА ДЛЯ РАЗМЕРОВ ТЕКСТА (как в simpleone) ========== */
+        
+        /* 1340px */
+        @media (max-width: 1340px) {
+            .hero h1 {
+                font-size: 3rem !important;
+            }
+            .hero-tag {
+                font-size: 1.2rem !important;
+            }
+            .hero-description {
+                font-size: 1rem !important;
+            }
+        }
+        
+        /* 768px */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem !important;
+            }
+            .hero-tag {
+                font-size: 1rem !important;
+            }
+            .hero-description {
+                font-size: 0.9rem !important;
+            }
+            
+            /* Заголовки секций */
+            .museum-section [style*="font-size: 2.5rem"] {
+                font-size: 1.8rem !important;
+            }
+            
+            /* Текст в секциях */
+            .museum-section [style*="font-size: 1rem"] {
+                font-size: 0.9rem !important;
+            }
+        }
+        
+        /* 600px */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem !important;
+            }
+            .hero-tag {
+                font-size: 0.9rem !important;
+            }
+            .hero-description {
+                font-size: 0.85rem !important;
+            }
+            
+            /* Заголовки секций */
+            .museum-section [style*="font-size: 2.5rem"] {
+                font-size: 1.5rem !important;
+            }
+            
+            /* Текст в секциях */
+            .museum-section [style*="font-size: 1rem"] {
+                font-size: 0.85rem !important;
+            }
+            
+            .museum-section [style*="font-size: 0.85rem"] {
+                font-size: 0.75rem !important;
+            }
+        }
+        
+        /* 480px */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem !important;
+            }
+            .hero-tag {
+                font-size: 0.8rem !important;
+            }
+            .hero-description {
+                font-size: 0.8rem !important;
+            }
+            
+            /* Заголовки секций */
+            .museum-section [style*="font-size: 2.5rem"] {
+                font-size: 1.3rem !important;
+            }
+            
+            /* Текст в секциях */
+            .museum-section [style*="font-size: 1rem"] {
+                font-size: 0.8rem !important;
+            }
+        }
+        
+        /* 380px */
+        @media (max-width: 380px) {
+            .hero h1 {
+                font-size: 1.4rem !important;
+            }
+            .hero-tag {
+                font-size: 0.75rem !important;
+            }
+            .hero-description {
+                font-size: 0.75rem !important;
+            }
+            
+            /* Заголовки секций */
+            .museum-section [style*="font-size: 2.5rem"] {
+                font-size: 1.1rem !important;
+            }
+            
+            /* Текст в секциях */
+            .museum-section [style*="font-size: 1rem"] {
+                font-size: 0.75rem !important;
+            }
+        }
+    </style>
+    
+    <!-- Слайдер -->
+    <div class="museum-swiper-container scroll-locked" id="museumSwiperContainer">
+        
+        <!-- Секция 1: Брифинг и квалификация -->
+        <div class="museum-section">
+            <div style="width: 100%;" class="container">
+                <div style="margin-bottom: 2rem;">
+                    <div style="font-size: 0.7rem; letter-spacing: 4px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">01 — discovery</div>
+                    <div style="font-size: 2.5rem; font-weight: 600; color: #111; letter-spacing: -0.02em; margin-bottom: 1rem;">User personas</div>
+                    <div style="width: 50px; height: 2px; background: #EE7290; margin-bottom: 2rem;"></div>
+                </div>
+                
+                <div style="font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 2rem;">
+                    <strong>Задача:</strong> редизайн официального сайта Русского музея. Основная цель — улучшение навигации по коллекциям, 
+                    упрощение поиска информации о выставках и билетах, адаптация под мобильные устройства.
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+                    <div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem;">
+                        <div style="font-weight: 700; font-size: 1rem; color: #111; margin-bottom: 0.5rem;">Искусствоведы, 30–60 лет</div>
+                        <div style="font-size: 0.85rem; color: #666;">Глубокий поиск по коллекциям, фильтры по художникам и эпохам, доступ к архивным материалам.</div>
+                    </div>
+                    <div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem;">
+                        <div style="font-weight: 700; font-size: 1rem; color: #111; margin-bottom: 0.5rem;">Туристы, 25–45 лет</div>
+                        <div style="font-size: 0.85rem; color: #666;">Быстрый поиск актуальных выставок, покупка билетов онлайн, информация о часах работы и ценах.</div>
+                    </div>
+                    <div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem;">
+                        <div style="font-weight: 700; font-size: 1rem; color: #111; margin-bottom: 0.5rem;">Студенты и пенсионеры</div>
+                        <div style="font-size: 0.85rem; color: #666;">Простой и понятный интерфейс, крупные кнопки, информация о льготах и бесплатных днях.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Секция 2: Sitemap (структура сайта) -->
+        <div class="museum-section">
+            <div style="width: 100%;" class="container">
+                <div style="margin-bottom: 2rem;">
+                    <div style="font-size: 0.7rem; letter-spacing: 4px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">02 — структура</div>
+                    <div style="font-size: 2.5rem; font-weight: 600; color: #111; letter-spacing: -0.02em; margin-bottom: 1rem;">Sitemap</div>
+                    <div style="width: 50px; height: 2px; background: #EE7290; margin-bottom: 2rem;"></div>
+                </div>
+                
+                <div style="font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 2rem;">
+                    Составлена карта сайта из 14 страниц, определяющая иерархию разделов и навигацию по музею.
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                    
+                    <div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem;">
+                        <div style="font-weight: 700; font-size: 1rem; color: #111; margin-bottom: 1rem;">Основные разделы</div>
+                        <ul style="list-style: none; padding: 0; margin: 0; font-size: 1rem;">
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0; color: #555;">О нас</li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0; color: #555;">Выставки</li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0; color: #555;">Образование</li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0; color: #555;">Онлайн-галерея</li>
+                            <li style="padding: 0.5rem 0; color: #555;">Посетителям</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem;">
+                        <div style="font-weight: 700; font-size: 1rem; color: #111; margin-bottom: 1rem;">Посетителям</div>
+                        <ul style="list-style: none; padding: 0; margin: 0; font-size: 1rem;">
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0; color: #555;">Справочная информация</li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0; color: #555;">Часы работы</li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0; color: #555;">Обратная связь</li>
+                            <li style="padding: 0.5rem 0; color: #555;">Музей — детям</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem;">
+                        <div style="font-weight: 700; font-size: 1rem; color: #111; margin-bottom: 1rem;">На главной странице</div>
+                        <ul style="list-style: none; padding: 0; margin: 0; font-size: 1rem;">
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0; color: #555;">События</li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0; color: #555;">Выставки</li>
+                            <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0; color: #555;">Лекторий</li>
+                            <li style="padding: 0.5rem 0; color: #555;">Рекомендуем</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <!-- Секция 3: Дизайн-концепция -->
+        <div class="museum-section">
+            <div style="width: 100%;" class="container">
+                <div style="margin-bottom: 2rem;">
+                    <div style="font-size: 0.7rem; letter-spacing: 4px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">03 — ui design</div>
+                    <div style="font-size: 2.5rem; font-weight: 600; color: #111; letter-spacing: -0.02em; margin-bottom: 1rem;">Дизайн-концепция</div>
+                    <div style="width: 50px; height: 2px; background: #EE7290; margin-bottom: 2rem;"></div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+                    
+                    <!-- Левая колонка: Цветовая гамма -->
+                    <div>
+                        <div style="font-weight: 600; font-size: 1rem; color: #111; margin-bottom: 1rem;">Цветовая гамма</div>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                            <div style="text-align: center;">
+                                <div style="width: 70px; height: 70px; background: #902634; border-radius: 12px; margin-bottom: 0.5rem;"></div>
+                                <div style="font-size: 0.7rem; color: #888;">#902634</div>
+                                <div style="font-size: 0.65rem; color: #aaa;">Акцентный</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 70px; height: 70px; background: #F1EEE9; border-radius: 12px; border: 1px solid #e0e0e0; margin-bottom: 0.5rem;"></div>
+                                <div style="font-size: 0.7rem; color: #888;">#F1EEE9</div>
+                                <div style="font-size: 0.65rem; color: #aaa;">Фоновый</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 70px; height: 70px; background: #141212; border-radius: 12px; margin-bottom: 0.5rem;"></div>
+                                <div style="font-size: 0.7rem; color: #888;">#141212</div>
+                                <div style="font-size: 0.65rem; color: #aaa;">Основной текст</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="width: 70px; height: 70px; background: #C5A26E; border-radius: 12px; margin-bottom: 0.5rem;"></div>
+                                <div style="font-size: 0.7rem; color: #888;">#C5A26E</div>
+                                <div style="font-size: 0.65rem; color: #aaa;">Акцентный оттенок</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <div style="font-weight: 600; font-size: 1rem; color: #111; margin-bottom: 1rem;">Настроение бренда</div>
+                            <div style="font-size: 0.85rem; color: #555; line-height: 1.5;">
+                                Классика с современным подходом, спокойствие, благородство, история.
+                                Цветовая гамма отражает аристократичность и художественную ценность музея.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Правая колонка: Типографика -->
+                    <div>
+                        <div style="font-weight: 600; font-size: 1rem; color: #111; margin-bottom: 1rem;">Типографика</div>
+                        <div style="font-family: 'Inter', sans-serif;">
+                            <div style="margin-bottom: 1rem;">
+                                <div style="font-weight: 300; font-size: 50px; color: #111; line-height: 1.2;">Заголовок h1</div>
+                                <div style="font-size: 0.7rem; color: #888;">Light / 50px / Inter</div>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <div style="font-weight: 500; font-size: 45px; color: #111; line-height: 1.2;">Заголовок h2</div>
+                                <div style="font-size: 0.7rem; color: #888;">Medium / 45px / Inter</div>
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <div style="font-weight: 400; font-size: 30px; color: #111; line-height: 1.3;">Заголовок h3</div>
+                                <div style="font-size: 0.7rem; color: #888;">Regular / 30px / Inter</div>
+                            </div>
+                            <div>
+                                <div style="font-weight: 300; font-size: 25px; color: #555; line-height: 1.4; max-width: 500px;">Основной текст. Среди живописных работ, переданных в Русский музей.</div>
+                                <div style="font-size: 0.7rem; color: #888;">Light / 25px / Inter</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                
+            </div>
+        </div>
+        
+        <!-- Секция 4: Прототип (с видео) -->
+        <div class="museum-section">
+            <div style="width: 100%;" class="container">
+                <div style="margin-bottom: 2rem;">
+                    <div style="font-size: 0.7rem; letter-spacing: 4px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">04 — ux design</div>
+                    <div style="font-size: 2.5rem; font-weight: 600; color: #111; letter-spacing: -0.02em; margin-bottom: 1rem;">Макет в Figma</div>
+                    <div style="width: 50px; height: 2px; background: #EE7290; margin-bottom: 2rem;"></div>
+                </div>
+            
+                
+                <div style="text-align: center;">
+                    <video 
+                        src="images/russian_museum_figma.mp4" 
+                        autoplay 
+                        loop 
+                        muted 
+                        playsinline
+                        class="demo-video">
+                    </video>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Секция 5: Вёрстка (с видео) -->
+        <div class="museum-section">
+            <div style="width: 100%;" class="container">
+                <div style="margin-bottom: 2rem;">
+                    <div style="font-size: 0.7rem; letter-spacing: 4px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">05 — development</div>
+                    <div style="font-size: 2.5rem; font-weight: 600; color: #111; letter-spacing: -0.02em; margin-bottom: 1rem;">Вёрстка</div>
+                    <div style="width: 50px; height: 2px; background: #EE7290; margin-bottom: 2rem;"></div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <video 
+                        src="images/russian_museum.mp4" 
+                        autoplay 
+                        loop 
+                        muted 
+                        playsinline
+                        class="demo-video">
+                    </video>
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Точки навигации (скрываются на мобильных через CSS) -->
+    <div class="russian-museum-dots" id="russianMuseumDots">
+        <div class="museum-dot active" data-index="0"></div>
+        <div class="museum-dot" data-index="1"></div>
+        <div class="museum-dot" data-index="2"></div>
+        <div class="museum-dot" data-index="3"></div>
+        <div class="museum-dot" data-index="4"></div>
+    </div>
+    
+    <script>
+        (function() {
+            const swiperContainer = document.getElementById('museumSwiperContainer');
+            const dotsContainer = document.querySelector('.russian-museum-dots');
+            const dots = document.querySelectorAll('.russian-museum-dots .museum-dot');
+            
+            // Проверяем ширину экрана - если меньше 768px, отключаем всю логику слайдера
+            if (window.innerWidth <= 768) {
+                // Просто выходим, ничего не инициализируем
+                return;
+            }
+            
+            if (!swiperContainer) return;
+            
+            let isUnlocked = false;
+
+            // Скрываем точки при загрузке
+            if (dotsContainer) {
+                dotsContainer.style.opacity = '0';
+                dotsContainer.style.visibility = 'hidden';
+                dotsContainer.style.pointerEvents = 'none';
+            }
+            
+            function isSwiperAtTop() {
+                const rect = swiperContainer.getBoundingClientRect();
+                return rect.top <= 5;
+            }
+            
+            function updateDotsVisibility() {
+                if (!isUnlocked) {
+                    if (dotsContainer) {
+                        dotsContainer.style.opacity = '0';
+                        dotsContainer.style.visibility = 'hidden';
+                        dotsContainer.style.pointerEvents = 'none';
+                    }
+                } else {
+                    if (dotsContainer) {
+                        dotsContainer.style.opacity = '1';
+                        dotsContainer.style.visibility = 'visible';
+                        dotsContainer.style.pointerEvents = 'auto';
+                    }
+                }
+            }
+            
+            function updateLock() {
+                const isAtTop = isSwiperAtTop();
+                
+                if (isAtTop && !isUnlocked) {
+                    isUnlocked = true;
+                    swiperContainer.classList.remove('scroll-locked');
+                    updateDotsVisibility();
+                    updateActiveDot();
+                } 
+                else if (!isAtTop && isUnlocked) {
+                    isUnlocked = false;
+                    swiperContainer.classList.add('scroll-locked');
+                    swiperContainer.scrollTop = 0;
+                    updateDotsVisibility();
+                }
+            }
+            
+            function getActiveIndex() {
+                const scrollTop = swiperContainer.scrollTop;
+                const sectionHeight = swiperContainer.clientHeight;
+                if (sectionHeight === 0) return 0;
+                return Math.round(scrollTop / sectionHeight);
+            }
+            
+            function updateActiveDot() {
+                if (!isUnlocked) return;
+                const activeIndex = getActiveIndex();
+                dots.forEach((dot, i) => {
+                    if (i === activeIndex) {
+                        dot.style.background = '#EE7290';
+                        dot.classList.add('active');
+                    } else {
+                        dot.style.background = '#ccc';
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+            
+            function scrollSwiperToSlide(index) {
+                swiperContainer.scrollTo({
+                    top: index * swiperContainer.clientHeight,
+                    behavior: 'smooth'
+                });
+                setTimeout(() => {
+                    updateActiveDot();
+                }, 500);
+            }
+            
+            dots.forEach((dot, idx) => {
+                dot.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    if (!isUnlocked) {
+                        swiperContainer.classList.remove('scroll-locked');
+                        swiperContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        
+                        setTimeout(() => {
+                            updateLock();
+                            
+                            if (isUnlocked) {
+                                setTimeout(() => {
+                                    scrollSwiperToSlide(idx);
+                                }, 200);
+                            } else {
+                                swiperContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                setTimeout(() => {
+                                    updateLock();
+                                    if (isUnlocked) {
+                                        scrollSwiperToSlide(idx);
+                                    }
+                                }, 600);
+                            }
+                        }, 600);
+                    } else {
+                        scrollSwiperToSlide(idx);
+                    }
+                });
+            });
+            
+            function onWindowScroll() {
+                updateLock();
+            }
+            
+            function onSwiperScroll() {
+                if (isUnlocked) {
+                    updateActiveDot();
+                }
+            }
+            
+            window.addEventListener('scroll', onWindowScroll);
+            swiperContainer.addEventListener('scroll', onSwiperScroll);
+            
+            setTimeout(() => {
+                updateLock();
+                updateActiveDot();
+                updateDotsVisibility();
+            }, 100);
+            
+            window.addEventListener('resize', () => {
+                setTimeout(() => {
+                    updateLock();
+                    updateActiveDot();
+                    updateDotsVisibility();
+                }, 100);
+            });
+        })();
+    </script>
+    
+</div>
+
+</body>
+</html>

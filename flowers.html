@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/scripts.js"></script>
+    <title>Елизавета Стихеева — методист онлайн-обучения</title>
+    <style>
+        /* Дополнительные стили для адаптивности страницы цветов */
+        
+        /* Планшеты и маленькие экраны (до 1340px) */
+        @media (max-width: 1340px) {
+            .hero h1 {
+                font-size: 3rem !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem !important;
+            }
+            
+            .hero-tag {
+                font-size: 1rem !important;
+            }
+            
+            .hero-description {
+                font-size: 0.9rem !important;
+            }
+            
+            /* Видео на всю ширину */
+            .block-white video {
+                width: 100% !important;
+            }
+            
+            /* Заголовки секций */
+            .section-title {
+                font-size: 1.8rem !important;
+            }
+            
+            /* Блок дизайн-обоснования */
+            .container[style*="max-width: 1200px"] [style*="display: grid"] {
+                gap: 1rem !important;
+            }
+            
+            .container[style*="max-width: 1200px"] [style*="background: #f8f9fa; border-radius: 20px; padding: 1.5rem"] {
+                padding: 1rem !important;
+            }
+            
+            .container[style*="max-width: 1200px"] [style*="font-size: 1.2rem"] {
+                font-size: 1rem !important;
+            }
+            
+            .container[style*="max-width: 1200px"] [style*="font-size: 0.9rem"] {
+                font-size: 0.8rem !important;
+            }
+            
+            /* Цветовые квадраты */
+            .container[style*="max-width: 1200px"] [style*="width: 40px; height: 40px"] {
+                width: 30px !important;
+                height: 30px !important;
+            }
+            
+            /* Горизонтальный скролл для мобильных - отключаем */
+            .horizontal-scroll-wrapper {
+                overflow-x: visible !important;
+                overflow-y: visible !important;
+                scroll-snap-type: none !important;
+                display: block !important;
+                height: auto !important;
+                margin: 1rem 0 0 !important;
+            }
+            
+            /* Скрываем анимацию "листайте вправо" */
+            [style*="animation: gentlePulse"] {
+                display: none !important;
+            }
+            
+            /* Отключаем скролл-снап */
+            body {
+                overscroll-behavior-x: auto !important;
+            }
+            
+            html {
+                overscroll-behavior-x: auto !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem !important;
+            }
+            
+            .section-title {
+                font-size: 1.5rem !important;
+            }
+            
+            .container[style*="max-width: 1200px"] [style*="display: grid"] {
+                grid-template-columns: 1fr !important;
+                gap: 1rem !important;
+            }
+            
+            /* Карточки дизайн-обоснования */
+            .container[style*="max-width: 1200px"] [style*="background: #f8f9fa; border-radius: 20px; padding: 1.5rem"] {
+                padding: 0.8rem !important;
+            }
+            
+            .container[style*="max-width: 1200px"] [style*="font-size: 1.2rem"] {
+                font-size: 0.9rem !important;
+            }
+            
+            .container[style*="max-width: 1200px"] [style*="font-size: 0.9rem"] {
+                font-size: 0.75rem !important;
+            }
+            
+            /* Блок Kembang с горизонтальной прокруткой - секции */
+            
+            .horizontal-section [style*="font-size: 2.8rem"] {
+                font-size: 1.8rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 1rem"] {
+                font-size: 0.9rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 0.85rem"] {
+                font-size: 0.75rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 0.8rem"] {
+                font-size: 0.7rem !important;
+            }
+            
+            /* Сетки в секциях Kembang */
+            .horizontal-section [style*="display: grid"][style*="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))"] {
+                grid-template-columns: 1fr !important;
+                gap: 1rem !important;
+            }
+            
+            .horizontal-section [style*="display: grid"][style*="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))"] > div {
+                width: 100% !important;
+            }
+            
+            
+            /* Цветовые квадраты в дизайн-концепции */
+            .horizontal-section [style*="width: 50px; height: 50px"] {
+                width: 35px !important;
+                height: 35px !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem !important;
+            }
+            
+            .hero-tag {
+                font-size: 0.85rem !important;
+            }
+            
+            .hero-description {
+                font-size: 0.8rem !important;
+            }
+            
+            .section-title {
+                font-size: 1.3rem !important;
+            }
+            
+            .block-white video {
+                border-radius: 12px !important;
+            }
+            
+            .horizontal-section {
+                padding: 1rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 2.8rem"] {
+                font-size: 1.5rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 1.1rem"] {
+                font-size: 0.95rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 0.85rem"] {
+                font-size: 0.7rem !important;
+            }
+            
+            .horizontal-section [style*="padding: 3rem 0"] {
+                padding: 1.5rem 0 !important;
+            }
+            
+            /* Sitemap блок */
+            .horizontal-section [style*="background: white; border-radius: 24px; padding: 2rem"] {
+                padding: 1rem !important;
+            }
+            
+            .horizontal-section [style*="padding: 0.5rem 1.2rem"] {
+                padding: 0.3rem 0.8rem !important;
+                font-size: 0.7rem !important;
+            }
+            
+            /* Цветовые квадраты */
+            .horizontal-section [style*="width: 50px; height: 50px"] {
+                width: 28px !important;
+                height: 28px !important;
+                border-radius: 8px !important;
+            }
+            
+            .horizontal-section [style*="font-size: 1.5rem"] {
+                font-size: 1.2rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 1.2rem"] {
+                font-size: 1rem !important;
+            }
+            
+            .horizontal-section [style*="border-radius: 20px; padding: 1.5rem"] {
+                padding: 0.8rem !important;
+                border-radius: 14px !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .hero h1 {
+                font-size: 1.4rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 2.8rem"] {
+                font-size: 1.3rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 1rem"] {
+                font-size: 0.8rem !important;
+            }
+            
+            .horizontal-section [style*="padding: 0.5rem 1.2rem"] {
+                padding: 0.25rem 0.6rem !important;
+                font-size: 0.65rem !important;
+            }
+            
+            .horizontal-section [style*="width: 50px; height: 50px"] {
+                width: 25px !important;
+                height: 25px !important;
+            }
+            
+            .horizontal-section [style*="font-size: 1.5rem"] {
+                font-size: 1rem !important;
+            }
+        }
+
+                /* ========== МЕДИА ДЛЯ КНОПКИ FIGMA ========== */
+        
+                @media (max-width: 768px) {
+            .figma-link {
+                padding: 0.4rem 0.8rem !important;
+                font-size: 0.6rem !important;
+                border-width: 1px !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .figma-link {
+                padding: 0.35rem 0.7rem !important;
+                font-size: 0.55rem !important;
+                border-width: 1px !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .figma-link {
+                padding: 0.3rem 0.6rem !important;
+                font-size: 0.5rem !important;
+                border-width: 1px !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .figma-link {
+                padding: 0.25rem 0.5rem !important;
+                font-size: 0.45rem !important;
+                border-width: 1px !important;
+            }
+        }
+
+        /* ========== СТИЛИ ДЛЯ ЗАГОЛОВКОВ "макет в Figma", "HTML-демонстрация" И ЗАГОЛОВКОВ СЕКЦИЙ ========== */
+        
+        /* Заголовки "макет в Figma" и "HTML-демонстрация" */
+        .section-title {
+            font-size: 1.8rem !important;
+            font-weight: 600 !important;
+            color: #111 !important;
+            letter-spacing: -0.02em !important;
+            line-height: 1.2 !important;
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
+            margin-bottom: 2rem !important;
+            text-transform: none !important;
+            display: block !important;
+        }
+        
+        /* Линия под этими заголовками */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: #EE7290;
+            margin-top: 0.75rem;
+        }
+        
+        /* Заголовки секций типа "Брифинг и квалификация", "Sitemap", "Прототип (Wireframes)", "Дизайн-концепция" */
+        .horizontal-section [style*="font-size: 2.8rem; font-weight: 600; color: #111"] {
+            font-size: 1.8rem !important;
+            font-weight: 600 !important;
+            letter-spacing: -0.02em !important;
+            line-height: 1.2 !important;
+        }
+        
+        /* Адаптивность для всех этих заголовков */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.4rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 2.8rem; font-weight: 600; color: #111"] {
+                font-size: 1.4rem !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .section-title {
+                font-size: 1.2rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 2.8rem; font-weight: 600; color: #111"] {
+                font-size: 1.2rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 1rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 2.8rem; font-weight: 600; color: #111"] {
+                font-size: 1rem !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .section-title {
+                font-size: 0.9rem !important;
+            }
+            
+            .horizontal-section [style*="font-size: 2.8rem; font-weight: 600; color: #111"] {
+                font-size: 0.9rem !important;
+            }
+        }
+
+                /* ========== МЕДИА ДЛЯ ТЕКСТОВ В СЛАЙДАХ ========== */
+        
+                @media (max-width: 768px) {
+            .horizontal-section [style*="font-size: 1rem; color: #555; line-height: 1.6"] {
+                font-size: 0.9rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .horizontal-section [style*="font-size: 1rem; color: #555; line-height: 1.6"] {
+                font-size: 0.85rem !important;
+                margin-bottom: 1rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .horizontal-section [style*="font-size: 1rem; color: #555; line-height: 1.6"] {
+                font-size: 0.8rem !important;
+                margin-bottom: 0.8rem !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .horizontal-section [style*="font-size: 1rem; color: #555; line-height: 1.6"] {
+                font-size: 0.75rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+        }
+        
+        /* ========== МЕДИА ДЛЯ ЗАГОЛОВКА "почему лендинг выглядит именно так" ========== */
+        
+        @media (max-width: 768px) {
+            div[style*="font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2rem; text-transform: uppercase; display: inline-block; padding-bottom: 0.5rem"] {
+                font-size: 1.6rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            div[style*="font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2rem; text-transform: uppercase; display: inline-block; padding-bottom: 0.5rem"] {
+                font-size: 1.4rem !important;
+                margin-bottom: 1rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            div[style*="font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2rem; text-transform: uppercase; display: inline-block; padding-bottom: 0.5rem"] {
+                font-size: 1.2rem !important;
+                margin-bottom: 0.8rem !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            div[style*="font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2rem; text-transform: uppercase; display: inline-block; padding-bottom: 0.5rem"] {
+                font-size: 1rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-bar">
+        <a href="index.html" data-page="home">Главная</a>
+        <a href="simpleone.html" data-page="simpleone">SimpleOne</a>
+        <a href="russian_museum.html" data-page="russianmuseum">Русский музей</a>
+        <a href="flowers.html" data-page="liscoon">Продажа цветов</a>
+    </div>
+<!-- Страница Продажа цветов (объединение LISCOON и Kembang) -->
+<div id="liscoon" class="page active">
+
+    <div class="block-black">
+        <div class="container">
+            <div class="hero">
+                <h1 style="font-size: 4rem;">Продажа цветов</h1>
+                <div class="hero-tag">дизайн и UX-исследования</div>
+                <div class="hero-description">
+                    Два проекта в сфере e-commerce: макет лендинга для продажи букетов LISCOON и концепция магазина цветов Kembang.
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Боковое меню -->
+    <div style="position: fixed; right: 5%; top: 34%; transform: translateY(-52.4%); z-index: 9999; display: flex; flex-direction: column; gap: 15px;">
+        <button id="side-liscoon" class="side-menu-btn" data-tooltip="LISCOON" style="background: #EE7290; border: none; width: 70px; height: 70px; border-radius: 50%; cursor: pointer; font-weight: 600; font-size: 1rem; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">L</button>
+        <button id="side-kembang" class="side-menu-btn" data-tooltip="Kembang" style="background: white; border: 2px solid #EE7290; width: 70px; height: 70px; border-radius: 50%; cursor: pointer; font-weight: 600; font-size: 1rem; color: #EE7290; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">K</button>
+    </div>
+
+    <style>
+        .side-menu-btn {
+            position: relative;
+        }
+        
+        /* Показывать подсказку при наведении */
+        .side-menu-btn:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: 76px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            z-index: 10000;
+        }
+        
+        @media (max-width: 768px) {
+            .side-menu-btn {
+                width: 40px !important;
+                height: 40px !important;
+                font-size: 0.6rem !important;
+            }
+            .side-menu-btn:hover::after {
+                right: 50px;
+                font-size: 0.7rem;
+                padding: 4px 8px;
+            }
+        }
+
+        
+
+        /* ========== МЕДИА ДЛЯ КОНТЕЙНЕРА БОКОВОГО МЕНЮ (gap и позиционирование) ========== */
+        @media (max-width: 873px) {
+            div[style*="position: fixed; right: 5%; top: 34%"] {
+                gap: 10px !important;
+                top: 25% !important;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            div[style*="position: fixed; right: 5%; top: 34%"] {
+                gap: 10px !important;
+                top: 30% !important;
+            }
+        }
+        
+        @media (max-width: 701px) {
+            div[style*="position: fixed; right: 5%; top: 34%"] {
+                gap: 8px !important;
+                top: 20% !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            div[style*="position: fixed; right: 5%; top: 34%"] {
+                gap: 6px !important;
+                top: 19% !important;
+            }
+        }
+
+        @media (max-width: 458px) {
+            div[style*="position: fixed; right: 5%; top: 34%"] {
+                gap: 6px !important;
+                top: 26% !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            div[style*="position: fixed; right: 5%; top: 34%"] {
+                gap: 5px !important;
+                top: 26% !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .side-menu-btn {
+                width: 35px !important;
+                height: 35px !important;
+                font-size: 0.5rem !important;
+            }
+        }
+
+        /* ========== МЕДИА ДЛЯ ЗАГОЛОВКОВ ТИПА "User Flow", "Екатерина, 28 лет", "Цветовая гамма" ========== */
+        
+        /* Только для заголовков с маленькими размерами (1rem, 1.1rem, 1.2rem) */
+        @media (max-width: 768px) {
+            .horizontal-section [style*="font-size: 1rem"][style*="font-weight: 700"],
+            .horizontal-section [style*="font-size: 1.1rem"][style*="font-weight: 700"],
+            .horizontal-section [style*="font-size: 1.2rem"][style*="font-weight: 700"],
+            .horizontal-section [style*="font-size: 1.2rem"][style*="font-weight: 600"] {
+                font-size: 0.9rem !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .horizontal-section [style*="font-size: 1rem"][style*="font-weight: 700"],
+            .horizontal-section [style*="font-size: 1.1rem"][style*="font-weight: 700"],
+            .horizontal-section [style*="font-size: 1.2rem"][style*="font-weight: 700"],
+            .horizontal-section [style*="font-size: 1.2rem"][style*="font-weight: 600"] {
+                font-size: 0.85rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .horizontal-section [style*="font-size: 1rem"][style*="font-weight: 700"],
+            .horizontal-section [style*="font-size: 1.1rem"][style*="font-weight: 700"],
+            .horizontal-section [style*="font-size: 1.2rem"][style*="font-weight: 700"],
+            .horizontal-section [style*="font-size: 1.2rem"][style*="font-weight: 600"] {
+                font-size: 0.8rem !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .horizontal-section [style*="font-size: 1rem"][style*="font-weight: 700"],
+            .horizontal-section [style*="font-size: 1.1rem"][style*="font-weight: 700"],
+            .horizontal-section [style*="font-size: 1.2rem"][style*="font-weight: 700"],
+            .horizontal-section [style*="font-size: 1.2rem"][style*="font-weight: 600"] {
+                font-size: 0.75rem !important;
+            }
+        }
+
+        /* ========== МЕДИА ДЛЯ ЗАГОЛОВКОВ БЛОКА ДИЗАЙН-ОБОСНОВАНИЯ (как в слайдах) ========== */
+        
+        @media (max-width: 768px) {
+            .container[style*="max-width: 1200px"] [style*="font-weight: 700"][style*="font-size: 1.2rem"] {
+                font-size: 0.9rem !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container[style*="max-width: 1200px"] [style*="font-weight: 700"][style*="font-size: 1.2rem"] {
+                font-size: 0.85rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container[style*="max-width: 1200px"] [style*="font-weight: 700"][style*="font-size: 1.2rem"] {
+                font-size: 0.8rem !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .container[style*="max-width: 1200px"] [style*="font-weight: 700"][style*="font-size: 1.2rem"] {
+                font-size: 0.75rem !important;
+            }
+        }
+
+    </style>
+
+    <script>
+        // Ждём полной загрузки страницы
+        window.onload = function() {
+            var btnL = document.getElementById('side-liscoon');
+            var btnK = document.getElementById('side-kembang');
+            
+            // Добавляем класс для стилей
+            if (btnL) btnL.classList.add('side-menu-btn');
+            if (btnK) btnK.classList.add('side-menu-btn');
+            
+            // Находим табы по ID
+            var tabL = document.getElementById('liscoon-tab');
+            var tabK = document.getElementById('kembang-tab');
+            
+            if (!tabL || !tabK) {
+                // Если табы не найдены, пробуем найти по классу
+                tabL = document.querySelector('.flower-tab.active-tab');
+                tabK = document.querySelector('#kembang-tab');
+                if (!tabK) tabK = document.querySelectorAll('.flower-tab')[1];
+            }
+            
+            if (btnL && tabL && tabK) {
+                btnL.onclick = function() {
+                    tabL.style.display = 'block';
+                    tabK.style.display = 'none';
+                    btnL.style.background = '#EE7290';
+                    btnL.style.color = 'white';
+                    btnL.style.border = 'none';
+                    btnK.style.background = 'white';
+                    btnK.style.color = '#EE7290';
+                    btnK.style.border = '2px solid #EE7290';
+                };
+            }
+            
+            if (btnK && tabL && tabK) {
+                btnK.onclick = function() {
+                    tabL.style.display = 'none';
+                    tabK.style.display = 'block';
+                    btnK.style.background = '#EE7290';
+                    btnK.style.color = 'white';
+                    btnK.style.border = 'none';
+                    btnL.style.background = 'white';
+                    btnL.style.color = '#EE7290';
+                    btnL.style.border = '2px solid #EE7290';
+                };
+            }
+            
+            // Начальное состояние
+            if (tabL && tabK) {
+                tabL.style.display = 'block';
+                tabK.style.display = 'none';
+            }
+        };
+    </script>
+
+    <!-- Таб LISCOON -->
+    <div id="liscoon-tab" class="flower-tab active-tab">
+
+
+<!-- Прототип в Figma -->
+    <div class="block-white">
+        <div class="container">
+
+<div class="section-title">Макет в Figma</div>
+
+<div style="display: flex; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;"> 
+
+            <div class="hero-description">
+                    Ниже представлена запись экрана для предпросмотра макета.
+            </div>
+
+            <div class="link-list">
+                <a class="figma-link" href="https://www.figma.com/proto/25f5KzQngthspJIhkNI6SV" target="_blank">Открыть макет на весь экран</a>
+            </div>
+</div>
+	   <div style="text-align: center;">
+                <video 
+                    src="images/LISCOON.mp4" 
+                    autoplay 
+                    loop 
+                    muted 
+                    playsinline
+                    style="width: 70%; border-radius: 20px; border: 1px solid #f0f0f0;">
+                </video>
+	   </div>
+    </div>
+    </div>
+
+
+
+<!-- Блок обоснования дизайнерских решений (бело-розовые карточки) -->
+<div class="block-white" style="margin-top: 8rem; margin-bottom: 3rem; background: #ffffff;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto;">
+        
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <div style="font-size: 0.75rem; letter-spacing: 4px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">дизайн-обоснование</div>
+            <div style="font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2rem; text-transform: uppercase; display: inline-block; padding-bottom: 0.5rem;">почему лендинг выглядит именно так</div>
+            <div style="width: 50px; height: 2px; background: #EE7290; margin: 1rem auto 0;"></div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+            
+<!-- Цветовая гамма -->
+<div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem; transition: all 0.25s ease; cursor: pointer;" 
+     onmouseover="this.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)'; this.style.transform='translateY(-3px)'" 
+     onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+    <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 0.75rem; color: #111;">Цветовая гамма</div>
+    <div style="display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap;">
+        <span style="display: inline-block; width: 40px; height: 40px; background: #D9D9D9; border-radius: 12px;"></span>
+        <span style="display: inline-block; width: 40px; height: 40px; background: #F9D458; border-radius: 12px;"></span>
+        <span style="display: inline-block; width: 40px; height: 40px; background: #333333; border-radius: 12px;"></span>
+        <span style="display: inline-block; width: 40px; height: 40px; background: #FFFFFF; border: 1px solid #e0e0e0; border-radius: 12px;"></span>
+    </div>
+    <div style="font-size: 0.9rem; line-height: 1.5; color: #555;">
+        Жёлтый (#F9D458) — акцентный цвет кнопок и ключевых элементов, привлекает внимание и ассоциируется с теплом, солнцем и радостью. Серый (#D9D9D9, #333333) — создаёт фон для карточек товаров и блоков. Белый фон (White) — чистота, воздух, незаменим для восприятия контента.
+    </div>
+</div>
+
+<!-- Компоновка -->
+<div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem; transition: all 0.25s ease; cursor: pointer;" 
+     onmouseover="this.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)'; this.style.transform='translateY(-3px)'" 
+     onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+    <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 0.75rem; color: #111;">Компоновка</div>
+    <div style="font-size: 0.9rem; line-height: 1.5; color: #555;">
+        Структура страницы выстроена по F-паттерну: сначала пользователь видит крупный заголовок и фотографию букета (зона основного внимания), затем — преимущества. Яркая кнопка «Заказать» и элементы навигации выделены контрастным цветом, чтобы направлять посетителя к целевому действию.
+    </div>
+</div>
+
+<!-- Шрифт -->
+<div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem; transition: all 0.25s ease; cursor: pointer;" 
+     onmouseover="this.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)'; this.style.transform='translateY(-3px)'" 
+     onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+    <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 0.75rem; color: #111;">Шрифт</div>
+    <div style="font-size: 0.9rem; line-height: 1.5; color: #555;">
+        Основной шрифт — Inter. Он обеспечивает высокую читаемость текста и создает современный, минималистичный стиль. Размеры, насыщенность и контраст помогают быстро отделить заголовки от основного текста и акцентировать ключевые сообщения.
+    </div>
+</div>
+
+<!-- Сторителлинг -->
+<div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem; transition: all 0.25s ease; cursor: pointer;" 
+     onmouseover="this.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)'; this.style.transform='translateY(-3px)'" 
+     onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+    <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 0.75rem; color: #111;">Сторителлинг и коммуникация</div>
+    <div style="font-size: 0.9rem; line-height: 1.5; color: #555;">
+        Не использованы сложные описания, фокус на выгодах: широкий ассортимент, бесплатная доставка, бонусы и гарантии. Отзывы клиентов и кейсы служат социальным доказательством надежности.
+    </div>
+</div>
+
+<!-- Адаптивность -->
+<div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem; transition: all 0.25s ease; cursor: pointer;" 
+     onmouseover="this.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)'; this.style.transform='translateY(-3px)'" 
+     onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+    <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 0.75rem; color: #111;">Адаптивность</div>
+    <div style="font-size: 0.9rem; line-height: 1.5; color: #555;">
+        Реализован Mobile-first подход. На смартфонах сетка трансформируется в одну колонку, элементы управления становятся крупнее, а навигационное меню адаптируется для удобства. Гибкие изображения и резиновая верстка обеспечивают корректное отображение на любом устройстве.
+    </div>
+</div>
+
+<!-- Доступность -->
+<div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem; transition: all 0.25s ease; cursor: pointer;" 
+     onmouseover="this.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)'; this.style.transform='translateY(-3px)'" 
+     onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+    <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 0.75rem; color: #111;">Доступность и простота</div>
+    <div style="font-size: 0.9rem; line-height: 1.5; color: #555;">
+        Дизайн ориентирован на пользователей всех возрастов. Крупные, контрастные кнопки и прозрачная структура делают процесс выбора букета и оформления заказа интуитивно понятным. Это снижает количество ошибок и повышает лояльность.
+    </div>
+</div>
+
+        </div>
+
+    </div>
+</div>
+</div>
+</div>
+
+<!-- Таб Kembang -->
+<div id="kembang-tab" class="flower-tab">
+ 
+<!-- Прототип в Figma -->
+    <div class="block-white">
+        <div class="container">
+
+<div class="section-title">HTML-демонстрация</div>
+
+<div style="display: flex; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;"> 
+
+    <div class="hero-description">
+        Ниже представлена свёрстанная главная страница.
+    </div>
+</div>
+
+<div style="text-align: center;">
+    <video 
+        src="images/Kembang.mp4" 
+        autoplay 
+        loop 
+        muted 
+        playsinline
+        style="width: 70%; border-radius: 20px; border: 1px solid #f0f0f0;">
+    </video>
+</div>
+
+</div>
+</div>
+
+<!-- Стили для горизонтальной прокрутки -->
+<style>
+    .horizontal-scroll-wrapper {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        display: flex;
+	    margin: 2rem 0 0;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+	    height: 100vh;
+        width: 100%;
+        overscroll-behavior-x: none;
+    }
+    
+    .horizontal-section {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+        overflow-y: auto;
+        position: relative;
+	    min-height: 100vh;
+    }
+    
+    .horizontal-scroll-wrapper::-webkit-scrollbar {
+        height: 4px;
+    }
+    .horizontal-scroll-wrapper::-webkit-scrollbar-track {
+        background: #f0f0f0;
+    }
+    .horizontal-scroll-wrapper::-webkit-scrollbar-thumb {
+        background: #EE7290;
+        border-radius: 4px;
+    }
+    
+    .scroll-dots {
+	    display: none;
+    }
+    .scroll-dot {
+	    display: none;
+    }
+    .scroll-dot.active {
+	    display: none;
+    }
+
+
+
+/* Для body, чтобы блокировать навигацию */
+body {
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: auto;
+}
+
+/* Для Safari на iOS */
+html {
+    overscroll-behavior-x: none;
+}
+    
+    @keyframes gentlePulse {
+    0%, 100% { opacity: 0.5; transform: translateX(0); }
+    50% { opacity: 1; transform: translateX(4px); }
+}
+    
+    /* Стили для горизонтальной прокрутки на десктопе */
+    @media (min-width: 769px) {
+        .horizontal-scroll-wrapper {
+            height: 100vh;
+        }
+        .horizontal-section {
+            min-height: 100vh;
+        }
+    }
+
+            /* ========== АДАПТИВНЫЕ ОТСТУПЫ И РАЗМЕРЫ ТЕКСТА (как в simpleone) ========== */
+        
+        /* Отступы для контейнеров */
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+            
+            .block-white .container .horizontal-section{
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+            
+            .block-black .container .horizontal-section{
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+            }
+            
+            .block-white .container {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+            }
+            
+            .block-black .container {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+            
+            .block-white .container {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+            
+            .block-black .container {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .container {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+            
+            .block-white .container {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+            
+            .block-black .container {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+        }
+        
+        /* Размеры текста hero как в simpleone */
+        @media (max-width: 1340px) {
+            .hero h1 {
+                font-size: 3rem !important;
+            }
+            .hero-tag {
+                font-size: 1.2rem !important;
+            }
+            .hero-description {
+                font-size: 1rem !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem !important;
+            }
+            .hero-tag {
+                font-size: 1rem !important;
+            }
+            .hero-description {
+                font-size: 0.9rem !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem !important;
+            }
+            .hero-tag {
+                font-size: 0.9rem !important;
+            }
+            .hero-description {
+                font-size: 0.85rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem !important;
+            }
+            .hero-tag {
+                font-size: 0.8rem !important;
+            }
+            .hero-description {
+                font-size: 0.8rem !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .hero h1 {
+                font-size: 1.4rem !important;
+            }
+            .hero-tag {
+                font-size: 0.75rem !important;
+            }
+            .hero-description {
+                font-size: 0.75rem !important;
+            }
+        }
+        
+        /* Секция с отступами в block-white (как в simpleone) */
+        @media (max-width: 768px) {
+            .block-white {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .block-white {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .block-white {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .block-white {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+        }
+        /* ========== ОТСТУПЫ ДЛЯ СЛАЙДЕРА (для самой секции) ========== */
+        
+        .horizontal-section .container{
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        
+        /* Убираем конфликт с inline-стилем padding: 3rem 0 */
+        .horizontal-section {
+            padding-top: 3rem !important;
+            padding-bottom: 3rem !important;
+        }
+        
+        @media (max-width: 1200px) {
+            .horizontal-section {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .horizontal-section {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+                padding-top: 2rem !important;
+                padding-bottom: 2rem !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .horizontal-section {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+                padding-top: 1.5rem !important;
+                padding-bottom: 1.5rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .horizontal-section {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+                padding-top: 1rem !important;
+                padding-bottom: 1rem !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .horizontal-section {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+                padding-top: 0.8rem !important;
+                padding-bottom: 0.8rem !important;
+            }
+        }
+        
+                /* ========== МЕДИА ДЛЯ ОПИСАНИЙ В СЛАЙДАХ (с нижними отступами) ========== */
+        
+                @media (max-width: 768px) {
+            .horizontal-section [style*="font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 2rem; max-width: 800px"] {
+                font-size: 0.9rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .horizontal-section [style*="font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 2rem; max-width: 800px"] {
+                font-size: 0.85rem !important;
+                margin-bottom: 1.2rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .horizontal-section [style*="font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 2rem; max-width: 800px"] {
+                font-size: 0.8rem !important;
+                margin-bottom: 1rem !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .horizontal-section [style*="font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 2rem; max-width: 800px"] {
+                font-size: 0.75rem !important;
+                margin-bottom: 0.8rem !important;
+            }
+        }
+        
+</style>
+
+<div class="horizontal-scroll-wrapper" id="horizontalScroll">
+    
+    <!-- Секция 1: Брифинг и квалификация -->
+    <div class="horizontal-section" style="background: #ffffff;">
+        <div class="container" style="padding: 3rem 0; display: flex; flex-direction: column; justify-content: center; height: 100%;">
+            
+            <div>
+                <div style="font-size: 0.7rem; letter-spacing: 4px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">01 — discovery</div>
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <div style="font-size: 2.8rem; font-weight: 600; color: #111; letter-spacing: -0.02em; margin-bottom: 1rem;">User personas</div>
+	        <div style="color: #aaa; animation: gentlePulse 2s ease infinite; font-size: 2rem; margin-bottom: 0.3rem;">
+    листайте вправо →
+</div>
+</div>
+                <div style="width: 50px; height: 2px; background: #EE7290; margin-bottom: 2rem;"></div>
+            </div>
+            
+            <div style="font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 2rem; max-width: 800px;">
+                Проект: интернет-магазин по продаже свежих цветов и букетов с доставкой. 
+                Основная бизнес-цель — увеличение онлайн-продаж и снижение отказов на этапе оформления заказа. 
+                Целевая аудитория — три ключевых сегмента с разными сценариями использования.
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                
+                <div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem; transition: all 0.25s;" 
+                     onmouseover="this.style.boxShadow='0 8px 20px rgba(0,0,0,0.05)'; this.style.transform='translateY(-2px)'" 
+                     onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+                    <div style="font-weight: 700; font-size: 1.1rem; color: #111; margin-bottom: 0.5rem;">Алексей, 34 года</div>
+                    <div style="font-size: 0.8rem; color: #EE7290; margin-bottom: 0.75rem;">менеджер среднего звена</div>
+                    <div style="font-size: 0.85rem; color: #666; line-height: 1.5;">
+                        Покупает цветы 4–6 раз в год (день рождения жены, годовщина, 8 Марта и т.д.). 
+                        Боится ошибиться с выбором, не разбирается в цветах. Важна быстрая доставка «прямо сейчас». 
+                        Сценарий: заходит на сайт, ищет готовые букеты по доступной цене, оформляет заказ за несколько минут.
+                    </div>
+                </div>
+                
+                <div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem; transition: all 0.25s;" 
+                     onmouseover="this.style.boxShadow='0 8px 20px rgba(0,0,0,0.05)'; this.style.transform='translateY(-2px)'" 
+                     onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+                    <div style="font-weight: 700; font-size: 1.1rem; color: #111; margin-bottom: 0.5rem;">Екатерина, 28 лет</div>
+                    <div style="font-size: 0.8rem; color: #EE7290; margin-bottom: 0.75rem;">дизайнер интерьеров</div>
+                    <div style="font-size: 0.85rem; color: #666; line-height: 1.5;">
+                        Покупает цветы для себя 1–2 раза в месяц (в квартиру, в подарок подругам). 
+                        Хочет необычные букеты, следит за сезонностью, раздражается от навязчивых предложений. 
+                        Сценарий: изучает каталог по категориям, добавляет в избранное, возвращается через день для покупки.
+                    </div>
+                </div>
+                
+                <div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem; transition: all 0.25s;" 
+                     onmouseover="this.style.boxShadow='0 8px 20px rgba(0,0,0,0.05)'; this.style.transform='translateY(-2px)'" 
+                     onmouseout="this.style.boxShadow='none'; this.style.transform='translateY(0)'">
+                    <div style="font-weight: 700; font-size: 1.1rem; color: #111; margin-bottom: 0.5rem;">Анна, 41 год</div>
+                    <div style="font-size: 0.8rem; color: #EE7290; margin-bottom: 0.75rem;">руководитель отдела закупок</div>
+                    <div style="font-size: 0.85rem; color: #666; line-height: 1.5;">
+                        Отвечает за корпоративные заказы (букеты сотрудникам, клиентам, оформление мероприятий). 
+                        Нужны скидки от объёма, удобный счёт для юрлица, возможность обсудить кастомный букет. 
+                        Сценарий: заполняет форму для юрлиц, ожидает звонка менеджера.
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- Секция 2: Sitemap -->
+    <div class="horizontal-section" style="background: #f5f5f7;">
+        <div class="container" style="padding: 3rem 0; display: flex; flex-direction: column; justify-content: center; height: 100%;">
+            
+            <div>
+                <div style="font-size: 0.7rem; letter-spacing: 4px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">02 — структура</div>
+                <div style="font-size: 2.8rem; font-weight: 600; color: #111; letter-spacing: -0.02em; margin-bottom: 1rem;">Sitemap</div>
+                <div style="width: 50px; height: 2px; background: #EE7290; margin-bottom: 2rem;"></div>
+            </div>
+            
+            <div style="font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 2rem; max-width: 800px;">
+                Составлена карта сайта из 12 страниц, определяющая иерархию и связи между разделами. Это позволило систематизировать структуру до начала проектирования и избежать неоднозначностей на этапе прототипирования.
+            </div>
+            
+            <div style="background: white; border-radius: 24px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
+                
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 2rem;">
+                    <span style="background: #f0f0f0; padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.85rem;">Главная</span>
+                    <span style="color: #ccc;">→</span>
+                    <span style="background: #f0f0f0; padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.85rem;">Каталог</span>
+                    <span style="color: #ccc;">→</span>
+                    <span style="background: #f0f0f0; padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.85rem;">Карточка товара</span>
+                    <span style="color: #ccc;">→</span>
+                    <span style="background: #f0f0f0; padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.85rem;">Корзина</span>
+                    <span style="color: #ccc;">→</span>
+                    <span style="background: #f0f0f0; padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.85rem;">Оформление</span>
+                    <span style="color: #ccc;">→</span>
+                    <span style="background: #f0f0f0; padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.85rem;">Спасибо</span>
+                </div>
+                
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; border-top: 1px solid #f0f0f0; padding-top: 1.5rem;">
+                    <span style="font-size: 0.8rem; color: #888;">Информационные страницы</span>
+                    <span style="font-size: 0.8rem; color: #aaa;">—</span>
+                    <span style="font-size: 0.8rem; color: #888;">О нас</span>
+                    <span style="font-size: 0.8rem; color: #888;">Доставка</span>
+                    <span style="font-size: 0.8rem; color: #888;">Контакты</span>
+                    <span style="font-size: 0.8rem; color: #888;">Блог</span>
+                    <span style="font-size: 0.8rem; color: #aaa;">|</span>
+                    <span style="font-size: 0.8rem; color: #888;">Личный кабинет</span>
+                    <span style="font-size: 0.8rem; color: #aaa;">—</span>
+                    <span style="font-size: 0.8rem; color: #888;">Избранное</span>
+                    <span style="font-size: 0.8rem; color: #888;">История заказов</span>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- Секция 3: Прототип (Wireframes) -->
+    <div class="horizontal-section" style="background: #ffffff;">
+        <div class="container" style="padding: 3rem 0; display: flex; flex-direction: column; justify-content: center; height: 100%;">
+            
+            <div>
+                <div style="font-size: 0.7rem; letter-spacing: 4px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">03 — ux design</div>
+                <div style="font-size: 2.8rem; font-weight: 600; color: #111; letter-spacing: -0.02em; margin-bottom: 1rem;">Прототип (Wireframes)</div>
+                <div style="width: 50px; height: 2px; background: #EE7290; margin-bottom: 2rem;"></div>
+            </div>
+            
+            <div style="font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 2rem; max-width: 800px;">
+                Сначала созданы серые wireframes (скелеты) всех ключевых страниц без цветов и шрифтов: 
+                Главная, Каталог, Карточка товара, Корзина, Оформление, Спасибо. 
+                Это позволило утвердить расположение блоков до начала визуальной отрисовки и сфокусироваться на логике, а не на красоте.
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                
+                <div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem;">
+                    <div style="font-weight: 700; font-size: 1rem; color: #111; margin-bottom: 0.75rem;">User Flow А — подарок</div>
+                    <div style="font-size: 0.85rem; color: #666; line-height: 1.5;">
+                        Алексей (34 года, менеджер):<br>
+                        Главная → Фильтр по поводам → Каталог → Карточка → Добавить в корзину → Корзина → Оформление → Спасибо.
+                    </div>
+                </div>
+                
+                <div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem;">
+                    <div style="font-weight: 700; font-size: 1rem; color: #111; margin-bottom: 0.75rem;">User Flow Б — для себя</div>
+                    <div style="font-size: 0.85rem; color: #666; line-height: 1.5;">
+                        Екатерина (28 лет, дизайнер):<br>
+                        Главная → Каталог → Фильтр по сезону и цвету → Карточка → Избранное → Возврат в каталог → Добавить в корзину → Оформление → Спасибо.
+                    </div>
+                </div>
+                
+                <div style="background: #f8f9fa; border-radius: 20px; padding: 1.5rem;">
+                    <div style="font-weight: 700; font-size: 1rem; color: #111; margin-bottom: 0.75rem;">Тестирование прототипа</div>
+                    <div style="font-size: 0.85rem; color: #666; line-height: 1.5;">
+                        Прототип протестирован на 5 респондентах из целевой аудитории. 
+                        Выявлена проблема: пользователи тратили слишком много времени на поиск нужной категории растений. Решение: добавлена строка поиска с автодополнением и категории вынесены в меню.
+                    </div>
+                </div>
+                
+            </div>
+        
+            
+        </div>
+    </div>
+    
+<!-- Секция 4: Дизайн-концепция -->
+<div class="horizontal-section" style="background: #f5f5f7;">
+    <div class="container" style="padding: 3rem 0; display: flex; flex-direction: column; justify-content: center; height: 100%;">
+        
+        <div>
+            <div style="font-size: 0.7rem; letter-spacing: 4px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">04 — ui design</div>
+            <div style="font-size: 2.8rem; font-weight: 600; color: #111; letter-spacing: -0.02em; margin-bottom: 1rem;">Дизайн-концепция</div>
+            <div style="width: 50px; height: 2px; background: #EE7290; margin-bottom: 2rem;"></div>
+        </div>
+        
+        <div style="font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 2rem; max-width: 800px;">
+            Для интернет-магазина растений Kembang разработан дизайн, отражающий натуральность, свежесть и заботу о природе. 
+            Цветовая гамма и типографика создают атмосферу уюта и доверия, подчёркивая естественную красоту товаров.
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+            
+            <!-- Цветовая гамма (на основе стилей Kembang) -->
+            <div style="background: white; border-radius: 20px; padding: 1.5rem;">
+                <div style="font-weight: 700; font-size: 1rem; color: #111; margin-bottom: 1rem;">Цветовая гамма</div>
+                <div style="display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                    <span style="display: inline-block; width: 50px; height: 50px; background: #156963; border-radius: 12px;"></span>
+                    <span style="display: inline-block; width: 50px; height: 50px; background: #F3F4F6; border-radius: 12px;"></span>
+                    <span style="display: inline-block; width: 50px; height: 50px; background: #2C1500; border-radius: 12px;"></span>
+                    <span style="display: inline-block; width: 50px; height: 50px; background: #FFFFFF; border: 1px solid #E0E0E0; border-radius: 12px;"></span>
+                </div>
+                <div style="font-size: 0.85rem; color: #666; line-height: 1.5;">
+                    <strong style="color: #156963;">Изумрудный (#156963)</strong> — основной цвет бренда, ассоциируется с природой, ростом и свежестью.<br>
+                    <strong style="color: #000; font-weight: 500;">Тёмно-коричневый (#2C1500)</strong> — цвет текста, придаёт ощущение натуральности и тепла.<br>
+                    <strong style="color: #000; font-weight: 500;">Светло-серый (#F3F4F6)</strong> — фон для карточек товаров, создаёт контраст с зелёным.<br>
+                    <strong style="color: #000; font-weight: 500;">Белый (#FFFFFF)</strong> — чистота, воздух, основная фоновый цвет страницы.
+                </div>
+            </div>
+            
+            <!-- Типографика (на основе шрифтов Kembang) -->
+            <div style="background: white; border-radius: 20px; padding: 1.5rem;">
+                <div style="font-weight: 700; font-size: 1rem; color: #111; margin-bottom: 1rem;">Типографика</div>
+                <div style="margin-bottom: 1rem;">
+                    <div style="font-size: 1.5rem; font-family: 'Montserrat', sans-serif; margin-bottom: 0.25rem;">Montserrat</div>
+                    <div style="font-size: 0.8rem; color: #888;">основной шрифт — чистый, современный, отлично читается</div>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <div style="font-size: 1.2rem; font-family: 'Nunito', sans-serif; margin-bottom: 0.25rem;">Nunito</div>
+                    <div style="font-size: 0.8rem; color: #888;">шрифт для кнопок — дружелюбный, округлый</div>
+                </div>
+                <div>
+                    <div style="font-size: 1.2rem; font-family: 'Poppins', sans-serif; margin-bottom: 0.25rem;">Poppins</div>
+                    <div style="font-size: 0.8rem; color: #888;">заголовки и логотип — элегантный, современный</div>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.8rem; color: #888; border-top: 1px solid #f0f0f0; padding-top: 1rem;">
+                    Размеры: H1 — 68px, H2 — 20px, тело — 16-18px, мелкий — 10-14px.
+                </div>
+            </div>
+            
+            <!-- Настроение бренда (из реального сайта Kembang) -->
+            <div style="background: white; border-radius: 20px; padding: 1.5rem;">
+                <div style="font-weight: 700; font-size: 1rem; color: #111; margin-bottom: 1rem;">Настроение бренда</div>
+                <div style="font-size: 0.85rem; color: #666; line-height: 1.5; margin-bottom: 1rem;">
+                    Kembang — это гармония человека и природы. Дизайн передаёт ощущение спокойствия, заботы и естественной красоты. 
+                    Минималистичный подход с акцентами на зелёный и натуральные оттенки создаёт доверие и располагает к покупке.
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <span style="background: #f0f0f0; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem;">природа</span>
+                    <span style="background: #f0f0f0; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem;">свежесть</span>
+                    <span style="background: #f0f0f0; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem;">уют</span>
+                    <span style="background: #f0f0f0; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem;">минимализм</span>
+                    <span style="background: #f0f0f0; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem;">доверие</span>
+                    <span style="background: #f0f0f0; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem;">эко-стиль</span>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+</div>
+
+<div class="scroll-dots" id="scrollDots">
+    <div class="scroll-dot active" data-index="0"></div>
+    <div class="scroll-dot" data-index="1"></div>
+    <div class="scroll-dot" data-index="2"></div>
+    <div class="scroll-dot" data-index="3"></div>
+</div>
+
+<script>
+    // Проверяем ширину экрана - для мобильных отключаем горизонтальный скролл
+    if (window.innerWidth <= 768) {
+        var wrapper = document.getElementById('horizontalScroll');
+        if (wrapper) {
+            wrapper.style.overflowX = 'visible';
+            wrapper.style.height = 'auto';
+            wrapper.style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>

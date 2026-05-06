@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/scripts.js"></script>
+    <title>Елизавета Стихеева — методист онлайн-обучения</title>
+    <style>
+        /* Дополнительные стили для адаптивности главной страницы */
+        
+        
+        /* Десктопная фотография - прижата к верхнему меню */
+        .hero-photo-desktop {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 45%;
+            height: auto;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .hero-photo-desktop img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+        
+        
+        .hero {
+            padding-top: 0;
+        }
+        
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem !important;
+            }
+            
+            .hero-tag {
+                font-size: 1rem !important;
+            }
+            
+            .hero-description {
+                font-size: 0.9rem !important;
+            }
+            
+            .hero-photo-desktop {
+                width: 35%;
+                top: 0;
+            }
+            
+            .contacts {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .contacts span, .contacts a {
+                font-size: 0.75rem !important;
+            }
+            
+            .section-title {
+                font-size: 1.8rem !important;
+            }
+            
+            .skills-cloud {
+                gap: 0.5rem !important;
+            }
+            
+            .skill-badge {
+                padding: 0.4rem 1rem !important;
+                font-size: 0.8rem !important;
+            }
+            
+            /* Адаптация кнопки "Открыть письмо" */
+            .recommendation-btn {
+                padding: 0.5rem 0.8rem !important;
+                font-size: 0.6rem !important;
+            }
+            
+            .testimonials-section [style*="display: grid"] {
+                gap: 2rem !important;
+            }
+            
+            /* Блок Образование и О себе */
+            .education-self-container {
+                flex-direction: column !important;
+                gap: 2rem !important;
+            }
+            
+            .education-self-container > div {
+                width: 100% !important;
+            }
+            
+            .footer {
+                font-size: 0.65rem !important;
+                margin-top: 2rem !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem !important;
+            }
+            
+            .hero-photo-desktop {
+                width: 40%;
+                max-height: 250px;
+                top: 0;
+            }
+            
+            .section-title {
+                font-size: 1.5rem !important;
+            }
+            
+            .skills-cloud {
+                grid-template-columns: repeat(2, 1fr);
+                display: grid;
+            }
+            
+            .skill-badge {
+                text-align: center;
+                font-size: 0.7rem !important;
+                padding: 0.3rem 0.8rem !important;
+            }
+            
+            /* Адаптация кнопки */
+            .recommendation-btn {
+                padding: 0.4rem 0.6rem !important;
+                font-size: 0.55rem !important;
+            }
+            
+            /* Текст в блоке Образование */
+            .education-title {
+                font-size: 1.3rem !important;
+            }
+            
+            .self-title {
+                font-size: 1.6rem !important;
+            }
+            
+            .self-text {
+                font-size: 0.9rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem !important;
+            }
+            
+            .hero-tag {
+                font-size: 0.85rem !important;
+            }
+            
+            .hero-description {
+                font-size: 0.8rem !important;
+            }
+            
+            .hero-photo-desktop {
+                width: 45%;
+                max-height: 200px;
+                top: 0;
+            }
+            
+            .section-title {
+                font-size: 1.3rem !important;
+            }
+            
+            .skill-badge {
+                font-size: 0.65rem !important;
+                padding: 0.25rem 0.6rem !important;
+            }
+            
+            /* Адаптация кнопки */
+            .recommendation-btn {
+                padding: 0.35rem 0.5rem !important;
+                font-size: 0.5rem !important;
+            }
+            
+            .contacts span, .contacts a {
+                font-size: 0.7rem !important;
+            }
+            
+            .testimonials-section [style*="font-size: 1rem"] {
+                font-size: 0.85rem !important;
+            }
+            
+            /* Текст в блоке Образование */
+            .education-title {
+                font-size: 1.1rem !important;
+            }
+            
+            .self-title {
+                font-size: 1.4rem !important;
+            }
+            
+            .self-text {
+                font-size: 0.85rem !important;
+            }
+            
+            .education-diploma {
+                font-size: 0.75rem !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .hero-photo-desktop {
+                width: 50%;
+                max-height: 170px;
+                top: 0;
+            }
+            
+            .skill-badge {
+                font-size: 0.6rem !important;
+                padding: 0.2rem 0.5rem !important;
+            }
+            
+            .recommendation-btn {
+                padding: 0.3rem 0.45rem !important;
+                font-size: 0.45rem !important;
+            }
+            
+            .self-title {
+                font-size: 1.2rem !important;
+            }
+            
+            .self-text {
+                font-size: 0.8rem !important;
+            }
+        }
+        
+
+        .block-white:first-of-type {
+            height: auto !important;
+            min-height: auto !important;
+            overflow: visible !important;
+            padding-bottom: 2rem;
+        }
+        
+        /* Убираем фиксированную высоту у hero-container */
+        .hero-container {
+            position: relative;
+            min-height: auto !important;
+            height: auto !important;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        /* Десктопная фотография - прижата к правому краю, начинается после меню */
+        .hero-photo-desktop {
+            position: absolute;
+            top: 65px;  /* Отступ от верха, чтобы начать после меню */
+            right: 0;
+            width: 45%;
+            height: auto;
+            background: transparent;
+        }
+        
+        .hero-photo-desktop img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 20px 0 0 20px;
+        }
+        
+        
+        /* Адаптивность */
+        @media (max-width: 1400px) {
+            .hero-photo-desktop {
+                width: 45%;
+            }
+
+            .hero-container {
+                margin-top: 65px;
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .hero-photo-desktop {
+                width: 45%;
+            }
+
+            .hero-container {
+                margin-top: 190px;
+            }
+        }
+        
+        @media (max-width: 1000px) {
+            .hero-photo-desktop {
+                width: 55%;
+            }
+
+            .hero-container {
+                margin-top: 250px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .hero-photo-desktop {
+                width: 55%;
+            }
+
+            .hero-container {
+                margin-top: 190px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-photo-desktop {
+                width: 50%;
+                top: 62px;
+            }
+
+            .hero-container {
+                margin-top: 62px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .hero-photo-desktop {
+                width: 55%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-photo-desktop {
+                width: 50%;
+            }
+        }
+
+        @media (max-width: 458px) {
+            .hero-photo-desktop {
+                width: 70%;
+                top: 106px;
+            }
+
+            .hero-container {
+                margin-top: 106px;
+            }
+        }
+
+                /* ========== МЕДИА ДЛЯ FOOTER ========== */
+        
+                @media (max-width: 768px) {
+            .footer {
+                font-size: 0.7rem !important;
+                margin-top: 6rem !important;
+                margin-bottom: 2rem !important;
+                text-align: center !important;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .footer {
+                font-size: 0.65rem !important;
+                margin-top: 5.5rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer {
+                font-size: 0.6rem !important;
+                margin-top: 5.5rem !important;
+                margin-bottom: 1rem !important;
+                line-height: 1.4 !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .footer {
+                font-size: 0.55rem !important;
+                margin-top: 4.8rem !important;
+                margin-bottom: 0.8rem !important;
+            }
+        }
+
+                /* ========== ОТСТУПЫ ДЛЯ ВСЕХ КОНТЕЙНЕРОВ (как в simpleone) ========== */
+        
+                @media (max-width: 768px) {
+            /* Основные контейнеры */
+            .container {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+            
+            .block-white .container {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+            
+            .block-black .container {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+
+            
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+            }
+            
+            .block-white .container {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+            }
+
+            .block-black .container {
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+            
+            .block-white .container {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+            
+            .block-black .container {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .container {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+            
+            .block-white .container {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+            
+            .block-black .container {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="menu-bar">
+        <a href="index.html" data-page="home">Главная</a>
+        <a href="simpleone.html" data-page="simpleone">SimpleOne</a>
+        <a href="russian_museum.html" data-page="russianmuseum">Русский музей</a>
+        <a href="flowers.html" data-page="liscoon">Продажа цветов</a>
+    </div>
+     <!-- Главная страница -->
+     <div id="home" class="page active">
+        <div class="block-white" style="margin-bottom: 3rem;">
+            <!-- Десктопная фотография (абсолютное позиционирование) - всегда видна, масштабируется -->
+            <div class="hero-photo-desktop">
+                <img src="images/mNH1qC4.jpeg" alt="Елизавета Стихеева" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            
+            <!-- Мобильная фотография - скрыта -->
+            <div class="hero-photo-mobile" style="display: none;">
+                <img src="images/mNH1qC4.jpeg" alt="Елизавета Стихеева">
+            </div>
+            
+            <div class="container hero-container">
+                <div class="hero" style="position: relative;">
+                    <h1>Елизавета<br><span style="color: #000;">Стихеева</span></h1>
+                    <div class="hero-tag">методист онлайн-обучения</div>
+                    <div class="hero-description">
+                        Разрабатываю курсы, создаю сценарии, верстаю интерактив на HTML/CSS/JS,<br>
+                        монтирую видео в DaVinci Resolve, рисую инфографику в Figma
+                    </div>
+                    <div class="contacts">
+                        <span>stikheeval@gmail.com</span>
+                        <span>+7 922 636 36 39</span>
+                        <a href="https://t.me/lizaast" target="_blank">Telegram</a>
+                        <a href="https://github.com/LizochkaSt" target="_blank">GitHub</a>
+                        <span>Санкт-Петербург · 22 года</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="block-black">
+            <div class="container">
+                <div class="section-title">знания</div>
+                <div class="skills-cloud">
+                    <span class="skill-badge">Moodle</span><span class="skill-badge">Figma</span><span class="skill-badge">DaVinci Resolve</span>
+                    <span class="skill-badge">HTML/CSS/JS</span><span class="skill-badge">Java/Python/C#</span><span class="skill-badge">SQL</span>
+                    <span class="skill-badge">DeepSeek/GPT</span><span class="skill-badge">Blender</span><span class="skill-badge">адаптивная вёрстка</span>
+                    <span class="skill-badge">Unreal Engine 5</span>
+                    <span class="skill-badge">Методология scrum</span>
+                    <span class="skill-badge">Разработка VR</span>
+                    <span class="skill-badge">Проектирование БД</span>
+                </div>
+                <div style="margin: 1rem 0;"><strong>Языки:</strong> Английский B2 (разговорный, технический перевод)</div>
+            </div>
+        </div>
+
+
+        <div class="testimonials-section" style="background: #ffffff; margin-top: 5rem;">
+            <div class="block-white">
+            <div class="container" style="max-width: 1200px; margin: 0 auto;">
+                <div style="text-align: center; margin-bottom: 4rem;">
+                    <div style="font-size: 0.75rem; letter-spacing: 4px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">Social Proof</div>
+                    <div class="section-title" style="border-bottom: none; font-size: 2rem;">Что говорят коллеги</div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                    
+                    <div style="text-align: center;">
+                        <div style="width: 70px; height: 70px; background: #f0f0f0; border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem;">ИБ</div>
+                        <div style="font-size: 1rem; line-height: 1.6; color: #333; margin-bottom: 1.5rem; font-weight: 400;">
+                            «Рекомендую Елизавету как методиста нового типа — с техническим уклоном и навыками продавца видео. Такой специалист будет одинаково полезен и EdTech-компании, и корпоративному университету, и продуктовой команде, которая ценит самостоятельность»
+                        </div>
+                        <div style="font-weight: 700;">Ирина Белозёрова</div>
+                        <div style="font-size: 0.75rem; color: #999;">руководитель методистов из SimpleOne</div>
+
+                        <button onclick="window.openRecommendationModal()" class="recommendation-btn" style="background: none; border: 2px solid #EE7290; padding: 0.8rem 1.2rem; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; color: #EE7290; margin-top: 1.5rem;">
+                            Открыть письмо
+                        </button>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="width: 70px; height: 70px; background: #f0f0f0; border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem;">ОК</div>
+                        <div style="font-size: 1rem; line-height: 1.6; color: #333; margin-bottom: 1.5rem; font-weight: 400;">
+                            «Лиза — отличный специалист и коллега: с ней просто найти общий язык, поэтому работа в команде происходит результативно и без задержек. Она креативно подходит к задачам, находит способы оптимизации и интересные варианты реализации обучающего контента, а также, что важно, документирует и описывает их для коллег, чтобы их внедрение проходило проще»
+                        </div>
+                        <div style="font-weight: 700;">Оливия Капкаева</div>
+                        <div style="font-size: 0.75rem; color: #999;">методист из SimpleOne</div>
+                    </div>
+
+                    
+                    <div style="text-align: center;">
+                        <div style="width: 70px; height: 70px; background: #f0f0f0; border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem;">АД</div>
+                        <div style="font-size: 1rem; line-height: 1.6; color: #333; margin-bottom: 1.5rem; font-weight: 400;">
+                            «Лиза не боится новых задач и быстро осваивает незнакомые области. Отзывчивая и ответственная, она всегда оперативно помогала справляться с трудностями — например, с настройкой анимации или созданием кастомных надстроек в Moodle. С материалами работает очень внимательно. Всегда приятно было получать от Лизы развёрнутое и конструктивное ревью»
+                        </div>
+                        <div style="font-weight: 700;">Анна Деревянных</div>
+                        <div style="font-size: 0.75rem; color: #999;">методист из Vstack</div>
+                    </div>
+
+
+                </div>
+                
+                <div style="text-align: center; margin-top: 3rem;">
+                    <div style="display: inline-flex; gap: 0.5rem; color: #EE7290;">★★★★★</div>
+                    <div style="font-size: 0.8rem; color: #aaa; margin-top: 0.5rem;">средняя оценка 5.0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="block-white">
+        <!-- Блок "Образование" и "О себе" — двухколоночный, ширина 1200px -->
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; overflow: visible;">
+            
+   
+            <!-- ОСНОВНОЙ КОНТЕНТ (две колонки) -->
+            <div style="border-top: 2px solid; border-image: linear-gradient(90deg, transparent, #EE7290, #FFB6C1, #EE7290, transparent) 1; margin-top: 5rem; padding-top: 4rem; position: relative; z-index: 2;">
+                
+                <div class="education-self-container" style="display: flex; gap: 4rem; flex-wrap: wrap;">
+                    
+                    <!-- Левая колонка: Образование -->
+                    <div style="flex: 1; min-width: 280px;">
+                        <div style="font-size: 0.75rem; letter-spacing: 2px; color: #EE7290; margin-bottom: 1.5rem; font-weight: 500;">Образование</div>
+                        <div class="education-title" style="font-size: 1.6rem; font-weight: 600; margin-bottom: 0.5rem; color: #111;">Университет ИТМО</div>
+                        <div style="color: #555; margin-bottom: 0.25rem; line-height: 1.5;">Направление: «Компьютерные технологии в дизайне»</div>
+                        <div style="color: #888; margin-bottom: 1rem; line-height: 1.5;">Специальность: «Разработка графических и веб-приложений»</div>
+                        <div class="education-diploma" style="color: #888; font-size: 0.9rem; border-top: 1px solid #f0f0f0; padding-top: 1rem; margin-top: 0.5rem;">
+                            <strong style="color: #111;">Дипломы профессиональной переподготовки:</strong><br>
+                            Технологии анализа данных · Финансовый менеджмент · Перевод технических текстов
+                        </div>
+                    </div>
+                    
+                    <!-- Правая колонка: О себе -->
+                    <div style="flex: 1; min-width: 280px;">
+                        <div style="font-size: 0.75rem; letter-spacing: 2px; color: #EE7290; margin-bottom: 1.5rem; font-weight: 500;">О себе</div>
+                        
+                        <div class="self-title" style="font-size: 2.2rem; line-height: 1.3; font-weight: 600; color: #111; margin-bottom: 1.5rem; letter-spacing: -0.02em;">
+                            Веду курс от идеи до готового модуля в LMS
+                        </div>
+                        
+                        <div class="self-text" style="font-size: 1rem; line-height: 1.5; color: #555; margin-bottom: 1.5rem;">
+                            Ценю понятные процессы, обратную связь и свободу в решениях при чётких рамках. Ищу проект с инициативой и доверием.
+                        </div>
+                        
+                        <div style="border-top: 1px solid #f0f0f0; padding-top: 1rem; font-size: 0.85rem; color: #888; display: inline-block;">
+                            Ожидания: зарплата договорная · удалёнка / гибрид / офис
+                        </div>
+                    </div>
+                    
+                </div>
+                
+            </div>
+        </div>
+        </div>
+
+
+        <div class="block-white">
+            <div class="footer container">
+                HTML-резюме — методист, который верстает, снимает, монтирует и проектирует обучение
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Динамичная инструкция -->
+<div class="menu-instruction" id="menuInstruction">Нажимайте на пункты меню для просмотра конкретных проектов</div>	
+
+<div class="overlay-dark" id="overlayDark"></div>
+
+<div id="recommendationModal" class="modal">
+    <span class="close-modal" onclick="window.closeRecommendationModal()">&times;</span>
+    <img class="modal-content" id="recommendationImage">
+</div>
+
+<script>
+    // Функции для модального окна
+    window.openRecommendationModal = function() {
+        var modal = document.getElementById('recommendationModal');
+        var img = document.getElementById('recommendationImage');
+        if (modal && img) {
+            modal.style.display = 'flex';
+            img.src = 'images/kXow8lG.png';
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    window.closeRecommendationModal = function() {
+        var modal = document.getElementById('recommendationModal');
+        if (modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+
+    // Закрытие при клике вне окна
+    window.onclick = function(event) {
+        var modal = document.getElementById('recommendationModal');
+        if (event.target === modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+
+    // Закрытие по Escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            var modal = document.getElementById('recommendationModal');
+            if (modal && modal.style.display === 'flex') {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

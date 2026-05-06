@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/scripts.js"></script>
+    <title>Елизавета Стихеева — методист онлайн-обучения</title>
+    <style>
+        /* ========== ГЛОБАЛЬНЫЕ СТИЛИ ========== */
+html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+* {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.container, .block-white, .block-black {
+    overflow-x: hidden !important;
+}
+
+/* ========== КОНТЕЙНЕРЫ ========== */
+.courses-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* ========== БЛОК ПРОЕКТОВ ========== */
+.projects-wrapper {
+    margin-top: 1rem;
+}
+
+.projects-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.project-number {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #EE7290;
+    opacity: 0.7;
+    width: 60px;
+}
+
+.project-content {
+    flex: 1;
+}
+
+.project-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.project-title-main {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #111;
+}
+
+.project-badge {
+    font-size: 0.7rem;
+    color: #EE7290;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.project-desc {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+}
+
+/* ========== ЗАГОЛОВКИ ========== */
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    display: inline-block;
+    border-bottom: 4px solid #EE7290;
+    padding-bottom: 0.5rem;
+}
+
+.visual-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #111;
+    letter-spacing: -0.02em;
+}
+
+/* ========== КУРСЫ ========== */
+.course-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.course-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: #EE7290;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+}
+
+.course-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #111;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.course-line {
+    width: 50px;
+    height: 2px;
+    background: #EE7290;
+    margin-top: 0.75rem;
+}
+
+.course-link {
+    display: inline-block;
+    background: none;
+    border: 2px solid #111;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #111;
+    text-decoration: none;
+    border-radius: 3px;
+}
+
+.course-link:hover {
+    background: #EE7290;
+    border-color: #EE7290;
+    color: white;
+}
+
+/* ========== МОЯ РАБОТА ========== */
+.my-work-block {
+    margin-bottom: 2rem;
+    background: #f8f9fa;
+    border-radius: 20px;
+    padding: 1.5rem;
+}
+
+.my-work-flex {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.my-work-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #EE7290;
+    min-width: 100px;
+}
+
+.my-work-content {
+    flex: 1;
+}
+
+.my-work-text {
+    font-size: 0.95rem;
+    color: #333;
+    margin-bottom: 0.75rem;
+}
+
+.my-work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 0.5rem;
+}
+
+.grid-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #EE7290;
+    margin-bottom: 0.75rem;
+}
+
+.grid-text {
+    font-size: 0.95rem;
+    color: #333;
+}
+
+/* ========== КОД-БЛОК ========== */
+.code-container {
+    margin-bottom: 2rem;
+}
+
+.code-header {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #EE7290;
+    margin-bottom: 0.75rem;
+}
+
+.code-pre {
+    background: #1e1e1e;
+    border-radius: 16px;
+    padding: 1.2rem;
+    overflow-x: auto;
+}
+
+.code-pre pre {
+    color: #d4d4d4;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.code-caption {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: #888;
+}
+
+/* ========== ВИДЕОУРОКИ ========== */
+.video-cover {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 20px;
+    transition: transform 0.3s ease;
+}
+
+.video-cover:hover {
+    transform: translateY(-6px);
+}
+
+.video-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.video-cover:hover img {
+    transform: scale(1.02);
+    filter: brightness(0.8);
+}
+
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(238,114,144,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    pointer-events: none;
+}
+
+.video-cover:hover .play-btn {
+    width: 70px;
+    height: 70px;
+    background: #EE7290;
+}
+
+.play-btn svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+    margin-left: 4px;
+}
+
+.video-frame {
+    display: none;
+    aspect-ratio: 16/9;
+}
+
+.video-frame.active {
+    display: block;
+}
+
+.video-cover.hidden {
+    display: none;
+}
+
+.video-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.video-main {
+    flex: 2;
+    display: flex;
+}
+
+.video-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.video-side-item {
+    flex: 1;
+    display: flex;
+}
+
+/* ========== ТАБЫ С ВИДЕО ========== */
+.video-tabs-container {
+    margin: 2rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.tabs-header {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tab-btn-v {
+    background: none;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: all 0.2s ease;
+}
+
+.tab-btn-v:hover { color: #EE7290; background: rgba(238,114,144,0.1); }
+.tab-btn-v.active { color: #EE7290; background: rgba(238,114,144,0.15); }
+
+.tab-content-v {
+    display: none;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.tab-content-v.active { display: block; animation: fadeInTab 0.3s ease; }
+
+@keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.video-grid-v {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.video-card-v {
+    position: relative;
+    background: #f8f9fa;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 1px solid #e0e0e0;
+}
+
+.video-card-v:hover { transform: translateY(-6px); }
+
+.video-card-v img {
+    filter: brightness(0.90) blur(10px);
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.video-card-v .play-btn-tab {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    background: rgba(238,114,144,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+.video-card-v:hover .play-btn-tab {
+    width: 70px;
+    height: 70px;
+    background: #EE7290;
+}
+
+.video-card-v .play-btn-tab svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+}
+
+.video-card-v .info-v {
+    padding: 0.75rem;
+    background: white;
+    position: relative;
+    z-index: 2;
+}
+
+.video-card-v .title-v {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #1a1a1a;
+}
+
+.video-card-v .desc-v {
+    font-size: 0.7rem;
+    color: #888;
+    margin-top: 4px;
+}
+
+.video-player-v {
+    background: #0a0a0a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.video-player-v video {
+    width: 100%;
+    max-height: 70vh;
+    border-radius: 16px;
+}
+
+.back-btn-v {
+    background: none;
+    border: none;
+    color: #EE7290;
+    cursor: pointer;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 40px;
+}
+
+.back-btn-v:hover { gap: 0.75rem; background: rgba(238,114,144,0.1); }
+
+/* ========== ИНФОГРАФИКА ========== */
+.horizontal-accordion {
+    display: flex;
+    gap: 12px;
+    height: 400px;
+    margin: 2rem 0;
+    border-radius: 24px;
+}
+
+.hor-item {
+    position: relative;
+    flex: 1;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: 1px solid #e6e6e6;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.hor-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 8px 23px rgba(0, 0, 0, 0.1);
+}
+
+.hor-item-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0) 100%);
+    min-height: 100%;
+    transition: all 0.3s ease;
+}
+
+.hor-item:hover .hor-item-content {
+    background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.1) 100%);
+}
+
+.hor-item-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: white;
+    transform: translateY(10px);
+    transition: transform 0.3s ease;
+}
+
+.hor-item:hover .hor-item-title {
+    transform: translateY(0);
+}
+
+.hor-item-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    margin-top: 8px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease 0.1s;
+}
+
+.hor-item:hover .hor-item-desc {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hor-item:nth-child(1) { background-image: url('images/yOBspGz.png'); }
+.hor-item:nth-child(2) { background-image: url('images/FIBpwl2.jpeg'); }
+.hor-item:nth-child(3) { background-image: url('images/6hW3N2G.jpeg'); }
+
+/* ========== КАРУСЕЛЬ ========== */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    margin: 0 0 1rem 0;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    z-index: 10;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-button:hover { background: rgba(238,114,144,0.8); }
+.carousel-button.prev { left: 10px; }
+.carousel-button.next { right: 10px; }
+
+.carousel-dots {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #555;
+    border-radius: 50%;
+    margin: 0 5px;
+    cursor: pointer;
+}
+
+.dot.active { background: #EE7290; }
+
+/* ========== МОДАЛЬНОЕ ОКНО ========== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #ffffff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-modal:hover { color: #EE7290; }
+
+/* ========== АДАПТИВНОСТЬ ========== */
+
+/* 1340px */
+@media (max-width: 1340px) {
+    .hero h1 { font-size: 3rem !important; }
+    .hero-tag { font-size: 1.2rem !important; }
+    .hero-description { font-size: 1rem !important; }
+}
+
+/* 768px */
+@media (max-width: 768px) {
+    /* Hero */
+    .hero h1 { font-size: 2.5rem !important; }
+    .hero-tag { font-size: 1rem !important; }
+    .hero-description { font-size: 0.9rem !important; }
+    
+    /* Заголовки секций */
+    .section-title { font-size: 1.8rem !important; }
+    .visual-title { font-size: 1.5rem !important; }
+    
+    /* Заголовки табов */
+    .tab-btn-v { padding: 0.5rem 1rem !important; font-size: 0.8rem !important; }
+    
+    /* Проекты */
+    .project-item { flex-direction: column !important; gap: 0.5rem !important; }
+    .project-number { width: auto !important; margin-bottom: 0.5rem; font-size: 1.5rem !important; }
+    .project-title-main { font-size: 1rem !important; }
+    .project-desc { font-size: 0.8rem !important; }
+    
+    /* Видеоуроки */
+    .video-row { flex-direction: column !important; gap: 0;}
+    .video-main { width: 100% !important; }
+    .video-side { width: 100% !important; flex-direction: row !important; margin-top: 1rem; gap: 1rem !important; }
+    .video-side > div { flex: 1 !important; }
+    
+    /* Кнопки play видеоуроков */
+    .play-btn { width: 50px !important; height: 50px !important; }
+    .play-btn svg { width: 24px !important; height: 24px !important; }
+    .video-cover:hover .play-btn { width: 60px !important; height: 60px !important; }
+    
+    /* Курсы */
+    .course-header { flex-direction: column !important; gap: 0.5rem;}
+    .course-title { font-size: 1.4rem !important; }
+    .course-link { padding: 0.5rem 0.8rem !important; font-size: 0.6rem !important; border-width: 1px !important; margin-top: 0 !important; }
+    
+    /* Моя работа */
+    .my-work-block { padding: 1rem !important; }
+    .my-work-flex { flex-direction: column !important; }
+    .my-work-grid { grid-template-columns: 1fr !important; gap: 1rem !important; }
+    .my-work-text { font-size: 0.9rem !important; }
+    .grid-text { font-size: 0.85rem !important; }
+    
+    /* Код */
+    .code-pre pre { font-size: 0.6rem !important; white-space: pre-wrap !important; word-break: break-word !important; }
+    
+    /* Карусель */
+    .carousel-button { width: 30px !important; height: 30px !important; font-size: 1rem !important; }
+    
+    /* Инфографика */
+    .horizontal-accordion { flex-direction: column !important; height: auto !important; }
+    .hor-item { min-height: 200px !important; width: 100% !important; }
+    .hor-item-content { position: relative !important; min-height: 200px !important; }
+    .hor-item-title { font-size: 1.1rem !important; transform: translateY(0) !important; }
+    .hor-item-desc { opacity: 1 !important; transform: translateY(0) !important; font-size: 0.8rem !important; }
+    
+    /* Кнопки play в симуляторах */
+    .play-btn-tab { width: 44px !important; height: 44px !important; }
+    .play-btn-tab svg { width: 22px !important; height: 22px !important; }
+    .video-card-v:hover .play-btn-tab { width: 54px !important; height: 54px !important; }
+    .video-grid-v { grid-template-columns: 1fr !important; }
+}
+
+/* 600px */
+@media (max-width: 600px) {
+    .hero h1 { font-size: 2rem !important; }
+    .hero-tag { font-size: 0.9rem !important; }
+    .hero-description { font-size: 0.85rem !important; }
+    .section-title { font-size: 1.5rem !important; }
+    .visual-title { font-size: 1.3rem !important; }
+    .tech-item { font-size: 0.6rem !important; }
+    
+    .video-side { flex-direction: column !important; }
+    .carousel-slide img { max-height: 300px !important; }
+    
+    .course-link { padding: 0.4rem 0.6rem !important; font-size: 0.55rem !important; }
+    .code-pre pre { font-size: 0.55rem !important; }
+    .course-title { font-size: 1.2rem !important; }
+    .project-title-main { font-size: 0.9rem !important; }
+    .project-desc { font-size: 0.75rem !important; }
+    .grid-text { font-size: 0.8rem !important; }
+    
+    .hor-item-title { font-size: 1rem !important; }
+    .hor-item-desc { font-size: 0.75rem !important; }
+    
+    .tab-btn-v { padding: 0.4rem 0.8rem !important; font-size: 0.75rem !important; }
+}
+
+/* 480px */
+@media (max-width: 480px) {
+    .hero h1 { font-size: 1.6rem !important; }
+    .hero-tag { font-size: 0.8rem !important; }
+    .hero-description { font-size: 0.8rem !important; }
+    .section-title { font-size: 1.3rem !important; }
+    .visual-title { font-size: 1.1rem !important; }
+    
+    .course-title { font-size: 1rem !important; }
+    .code-pre pre { font-size: 0.5rem !important; }
+    .course-link { padding: 0.35rem 0.5rem !important; font-size: 0.5rem !important; }
+    .project-number { font-size: 1.2rem !important; }
+    .project-title-main { font-size: 0.85rem !important; }
+    .project-desc { font-size: 0.7rem !important; }
+    .my-work-text { font-size: 0.85rem !important; }
+    .grid-text { font-size: 0.75rem !important; }
+    
+    .hor-item-title { font-size: 0.9rem !important; }
+    .hor-item-desc { font-size: 0.7rem !important; }
+    
+    .tab-btn-v { padding: 0.35rem 0.6rem !important; font-size: 0.7rem !important; }
+    
+    .play-btn { width: 40px !important; height: 40px !important; }
+    .play-btn svg { width: 20px !important; height: 20px !important; }
+    .video-cover:hover .play-btn { width: 50px !important; height: 50px !important; }
+}
+
+/* 380px */
+@media (max-width: 380px) {
+    .hero h1 { font-size: 1.4rem !important; }
+    .hero-tag { font-size: 0.75rem !important; }
+    .hero-description { font-size: 0.75rem !important; }
+    .section-title { font-size: 1.1rem !important; }
+    .visual-title { font-size: 0.95rem !important; }
+    
+    .code-pre pre { font-size: 0.45rem !important; }
+    .course-link { padding: 0.3rem 0.4rem !important; font-size: 0.45rem !important; }
+    .project-title-main { font-size: 0.8rem !important; }
+    .project-desc { font-size: 0.65rem !important; }
+    .my-work-text { font-size: 0.8rem !important; }
+    .grid-text { font-size: 0.7rem !important; }
+    
+    .hor-item-title { font-size: 0.8rem !important; }
+    .hor-item-desc { font-size: 0.65rem !important; }
+    
+    .tab-btn-v { padding: 0.3rem 0.5rem !important; font-size: 0.65rem !important; }
+    
+    .play-btn { width: 36px !important; height: 36px !important; }
+    .play-btn svg { width: 18px !important; height: 18px !important; }
+    .video-cover:hover .play-btn { width: 44px !important; height: 44px !important; }
+    
+    .play-btn-tab { width: 36px !important; height: 36px !important; }
+    .play-btn-tab svg { width: 18px !important; height: 18px !important; }
+    .video-card-v:hover .play-btn-tab { width: 44px !important; height: 44px !important; }
+}
+
+/* Добавьте в медиа-запрос @media (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Отступы для всех контейнеров на мобильных */
+    .courses-container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+    
+    /* Для блоков, которые не в courses-container */
+    .container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+    
+    .block-white .container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+}
+
+/* Медиа-запросы для кнопки "Назад к списку" */
+@media (max-width: 768px) {
+    .back-btn-v {
+        font-size: 0.8rem !important;
+        padding: 0.4rem 0.8rem !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .back-btn-v {
+        font-size: 0.75rem !important;
+        padding: 0.35rem 0.7rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-btn-v {
+        font-size: 0.7rem !important;
+        padding: 0.3rem 0.6rem !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .back-btn-v {
+        font-size: 0.65rem !important;
+        padding: 0.25rem 0.5rem !important;
+    }
+}
+
+/* Фикс для видео-ссылок - чтобы все блоки были одинаковой высоты */
+.video-cover-link {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.video-cover {
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+
+.video-side-item {
+    display: flex !important;
+    flex: 1 !important;
+}
+
+.video-side-item .video-cover-link {
+    flex: 1 !important;
+}
+
+</style>
+</head>
+<body>
+    <div class="menu-bar">
+        <a href="index.html" data-page="home">Главная</a>
+        <a href="simpleone.html" data-page="simpleone">SimpleOne</a>
+        <a href="russian_museum.html" data-page="russianmuseum">Русский музей</a>
+        <a href="flowers.html" data-page="liscoon">Продажа цветов</a>
+    </div>
+    
+<div id="simpleone" class="page active">
+      
+    <div class="block-black">
+        <div class="container">
+            <div class="hero">
+                <h1 style="font-size: 4rem;">SimpleOne</h1>
+                <div class="hero-tag">платформа для автоматизации IT и бизнеса</div>
+                <div class="hero-description">
+                    Мои образовательные проекты для пользователей и партнёров SimpleOne. Ключевые из них представлены ниже.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+        <!-- Блок с проектами -->
+        <div class="block-white">
+            <div class="courses-container">
+
+            <div class="projects-wrapper">
+                <div class="projects-list">
+                    
+                    <div class="project-item">
+                        <div class="project-number">01</div>
+                        <div class="project-content">
+                            <div class="project-title-row">
+                                <div class="project-title-main">Флагманский курс «Знакомство с платформой SimpleOne»</div>
+                                <div class="project-badge">методика + вёрстка</div>
+                            </div>
+                            <div class="project-desc">Полностью обновила структуру и контент. Разработала интерактивные элементы на HTML/CSS/JS.</div>
+                            <div class="tech-stack">
+                                <span class="tech-item">HTML/CSS/JS</span>
+                                <span class="tech-item">Moodle</span>
+                                <span class="tech-item">сценарии</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="project-number">02</div>
+                        <div class="project-content">
+                            <div class="project-title-row">
+                                <div class="project-title-main">Серия видеоуроков по настройке SimpleOne</div>
+                                <div class="project-badge">сценарий + монтаж</div>
+                            </div>
+                            <div class="project-desc">Создала 3 отдельных практических видео. Записала экран, озвучила, смонтировала в DaVinci Resolve.</div>
+                            <div class="tech-stack">
+                                <span class="tech-item">DaVinci Resolve</span>
+                                <span class="tech-item">скринкаст</span>
+                                <span class="tech-item">озвучка</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="project-number">03</div>
+                        <div class="project-content">
+                            <div class="project-title-row">
+                                <div class="project-title-main">Курс «Разработчик решений с использованием Pro-code инструментов»</div>
+                                <div class="project-badge">методика + техническое погружение</div>
+                            </div>
+                            <div class="project-desc">Обновила учебные материалы, адаптировала контент под новую версию платформы, дополнила практическими примерами.</div>
+                            <div class="tech-stack">
+                                <span class="tech-item">Pro-code</span>
+                                <span class="tech-item">скрипты</span>
+                                <span class="tech-item">Moodle</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="project-number">04</div>
+                        <div class="project-content">
+                            <div class="project-title-row">
+                                <div class="project-title-main">Внутреннее обучение методистов SimpleOne</div>
+                                <div class="project-badge">экспертная оценка + инструкции</div>
+                            </div>
+                            <div class="project-desc">Проводила ревью и уроки для повышения квалификации, писала инструкции.</div>
+                            <div class="tech-stack">
+                                <span class="tech-item">ревью</span>
+                                <span class="tech-item">уроки</span>
+                                <span class="tech-item">стандарты</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Блок видеоуроков -->
+    <div class="block-white">
+        <div class="courses-container">
+            <div style="margin-bottom: 2rem">
+                <div class="course-title">Видеоуроки</div>
+                <div class="course-line"></div>
+            </div>
+
+            <div class="video-row">
+                <div class="video-main">
+                    <a href="https://rutube.ru/video/abfa0bb634d4b0eb6cf4401a7097fb07/" target="_blank" class="video-cover-link" style="text-decoration: none; display: block;">
+                    <div class="video-cover" style="cursor: pointer;">
+                        <img src="images/KjN5l6r.png" alt="Флагманский курс">
+                        <div class="play-btn">
+                            <svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                </a>
+                </div>
+                
+                <div class="video-side">
+                    <div class="video-side-item">
+                        <a href="https://rutube.ru/video/7b34dc8b1098f29baaeff9d8287a9469/" target="_blank" class="video-cover-link" style="text-decoration: none; display: block; flex: 1;">
+                        <div class="video-cover" style="cursor: pointer;">
+                            <img src="images/KYr9fon.png" alt="Настройка SimpleOne">
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>   
+                    </a>                    
+                    </div>
+                    
+                    <div class="video-side-item">
+                        <a href="https://rutube.ru/video/465991a7c9399cbadece09e9a328827d/" target="_blank" class="video-cover-link" style="text-decoration: none; display: block; flex: 1;">
+                        <div class="video-cover" style="cursor: pointer;">
+                            <img src="images/GlUAbx1.png" alt="Pro-code инструменты">
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Курс углублённый -->
+    <div class="block-white">
+        <div class="courses-container">
+            
+            <div class="course-header">
+                <div>
+                    <div class="course-label">углублённый курс</div>
+                    <div class="course-title">Разработчик решений<br>с использованием Pro-code инструментов</div>
+                    <div class="course-line"></div>
+                </div>
+                <div>
+                    <a href="https://edu.simpleone.ru/course/view.php?id=50" target="_blank" class="course-link">Перейти к курсу</a>
+                </div>
+            </div>
+            
+            <div class="my-work-block">
+                <div class="my-work-flex">
+                    <div class="my-work-label">моя работа</div>
+                    <div class="my-work-content">
+                        <div class="my-work-text">Актуализировала курс под новую версию платформы. Дополнила практическими примерами и написала подробные комментарии к каждому скрипту.</div>
+                        <div class="tech-stack">
+                            <span class="tech-item">серверные скрипты</span>
+                            <span class="tech-item">бизнес-правила</span>
+                            <span class="tech-item">SimpleRecord</span>
+                            <span class="tech-item">оптимизация</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="code-container">
+                <div class="code-header">пример моей работы — код с комментариями</div>
+                <div class="code-pre">
+                    <pre>
+<span style="color: #569cd6;">// Поиск инцидентов за последние 3 дня со статусом "Зарегистрирован"</span>
+<span style="color: #569cd6;">// и создание для каждого двух дочерних задач</span>
+
+<span style="color: #9cdcfe;">const</span> <span style="color: #dcdcaa;">incidents</span> = <span style="color: #9cdcfe;">new</span> <span style="color: #dcdcaa;">SimpleRecord</span>(<span style="color: #ce9178;">'itsm_incident'</span>);
+<span style="color: #9cdcfe;">const</span> <span style="color: #dcdcaa;">incidentTask</span> = <span style="color: #9cdcfe;">new</span> <span style="color: #dcdcaa;">SimpleRecord</span>(<span style="color: #ce9178;">'itsm_incident_task'</span>);
+
+<span style="color: #569cd6;">// Условия выборки: статус "Зарегистрирован"</span>
+incidents.<span style="color: #dcdcaa;">addQuery</span>(<span style="color: #ce9178;">'state'</span>, <span style="color: #ce9178;">'-2'</span>);
+
+<span style="color: #569cd6;">// Условия выборки: созданы за последние 3 дня</span>
+<span style="color: #9cdcfe;">const</span> <span style="color: #dcdcaa;">threeDaysAgo</span> = <span style="color: #9cdcfe;">new</span> <span style="color: #dcdcaa;">SimpleDateTime</span>();
+threeDaysAgo.<span style="color: #dcdcaa;">addDays</span>(-<span style="color: #b5cea8;">3</span>);
+incidents.<span style="color: #dcdcaa;">addQuery</span>(<span style="color: #ce9178;">'sys_created_at'</span>, <span style="color: #ce9178;">'>='</span>, threeDaysAgo.<span style="color: #dcdcaa;">getValue</span>());
+
+<span style="color: #569cd6;">// Оптимизация: выбираем только нужное поле sys_id</span>
+incidents.<span style="color: #dcdcaa;">selectAttributes</span>(<span style="color: #ce9178;">'sys_id'</span>);
+<span style="color: #569cd6;">// Защита от слишком большого количества записей</span>
+incidents.<span style="color: #dcdcaa;">setLimit</span>(<span style="color: #b5cea8;">500</span>);
+incidents.<span style="color: #dcdcaa;">query</span>();
+
+<span style="color: #9cdcfe;">if</span> (incidents.<span style="color: #dcdcaa;">getRowCount</span>() >= <span style="color: #b5cea8;">1</span>) {
+  <span style="color: #9cdcfe;">while</span> (incidents.<span style="color: #dcdcaa;">next</span>()) {
+    <span style="color: #9cdcfe;">const</span> <span style="color: #dcdcaa;">parentId</span> = incidents.<span style="color: #dcdcaa;">sys_id</span>;
+    
+    <span style="color: #569cd6;">// Создаём задачу "Первичный анализ"</span>
+    incidentTask.<span style="color: #dcdcaa;">parent_id</span> = parentId;
+    incidentTask.<span style="color: #dcdcaa;">subject</span> = <span style="color: #ce9178;">'Первичный анализ'</span>;
+    incidentTask.<span style="color: #dcdcaa;">insert</span>();
+    
+    <span style="color: #569cd6;">// Создаём задачу "Решение инцидента"</span>
+    incidentTask.<span style="color: #dcdcaa;">parent_id</span> = parentId;
+    incidentTask.<span style="color: #dcdcaa;">subject</span> = <span style="color: #ce9178;">'Решение инцидента'</span>;
+    incidentTask.<span style="color: #dcdcaa;">insert</span>();
+  }
+}</pre>
+                </div>
+                <div class="code-caption">Фрагмент серверного скрипта с моими комментариями — один из примеров, добавленных в курс</div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- Курс базовый -->
+    <div class="block-white">
+        <div class="courses-container">
+            
+            <div class="course-header">
+                <div>
+                    <div class="course-label">базовый курс</div>
+                    <div class="course-title">Знакомство с платформой SimpleOne</div>
+                    <div class="course-line"></div>
+                </div>
+                <div>
+                    <a href="https://edu.simpleone.ru/course/view.php?id=38" target="_blank" class="course-link">Перейти к курсу</a>
+                </div>
+            </div>
+            
+            <div class="my-work-block">
+                <div class="my-work-flex">
+                    <div class="my-work-label">моя работа</div>
+                    <div class="my-work-content">
+                        <div class="my-work-text">Полностью переработала курс под единый визуальный стиль. Внедрила интерактивные элементы на HTML/CSS/JS — до меня методисты этого не делали.</div>
+                        
+                        <div class="my-work-grid">
+                            <div>
+                                <div class="grid-label">интерактив</div>
+                                <div class="grid-text">drag-and-drop упражнения, задания на сопоставление, симулятор авторизации, симулятор агентского интерфейса, симулятор списков, поисковые строки, декоративные интерактивы, интерактивные схемы.</div>
+                            </div>
+                            <div>
+                                <div class="grid-label">дизайн</div>
+                                <div class="grid-text">13 лекций приведены к единому оформлению: типографика, отступы, цветовая схема, компоненты.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Табы с видео -->
+            <div class="video-tabs-container">
+                <div class="tabs-header">
+                    <button class="tab-btn-v active" data-tab="tab-simulators">Симуляторы</button>
+                    <button class="tab-btn-v" data-tab="tab-questions">Интерактивные вопросы</button>
+                    <button class="tab-btn-v" data-tab="tab-schemes">Схемы и элементы</button>
+                </div>
+                
+                <div id="tab-simulators" class="tab-content-v active">
+                    <div class="video-grid-v">
+                        <div class="video-card-v" data-video-path="images/authorization.mp4">
+                            <img src="images/authorization.png" alt="Симулятор авторизации">
+                            <div class="play-btn-tab"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                            <div class="info-v"><div class="title-v">Симулятор авторизации</div><div class="desc-v">форма входа с подсказками</div></div>
+                        </div>
+                        <div class="video-card-v" data-video-path="images/agent_simulator.mp4">
+                            <img src="images/agent_simulator.png" alt="Симулятор агентского интерфейса">
+                            <div class="play-btn-tab"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                            <div class="info-v"><div class="title-v">Симулятор агентского интерфейса</div><div class="desc-v">навигатор, настройки, рабочая область</div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="tab-questions" class="tab-content-v">
+                    <div class="video-grid-v">
+                        <div class="video-card-v" data-video-path="images/agent_question_drag.mp4">
+                            <img src="images/agent_question_drag (1).png" alt="Сопоставление элементов">
+                            <div class="play-btn-tab"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                            <div class="info-v"><div class="title-v">Сопоставление элементов архитектуры</div><div class="desc-v">drag-and-drop: 6 элементов</div></div>
+                        </div>
+                        <div class="video-card-v" data-video-path="images/agent_question_search.mp4">
+                            <img src="images/agent_question_search.png" alt="Поисковые операторы">
+                            <div class="play-btn-tab"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                            <div class="info-v"><div class="title-v">Поисковые операторы</div><div class="desc-v">ввод запроса с операторами * " " AND OR NOT</div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="tab-schemes" class="tab-content-v">
+                    <div class="video-grid-v">
+                        <div class="video-card-v" data-video-path="images/licenses.mp4">
+                            <img src="images/licenses.png" alt="Лицензии">
+                            <div class="play-btn-tab"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                            <div class="info-v"><div class="title-v">Лицензии</div><div class="desc-v">типы лицензий и их особенности</div></div>
+                        </div>
+                        <div class="video-card-v" data-video-path="images/value.mp4">
+                            <img src="images/value.png" alt="Ценность платформы">
+                            <div class="play-btn-tab"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                            <div class="info-v"><div class="title-v">Ценность платформы</div><div class="desc-v">преимущества и ключевые возможности</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <script>
+                (function() {
+                    const originalContents = {};
+                    document.querySelectorAll('.tab-content-v').forEach(tab => {
+                        originalContents[tab.id] = tab.innerHTML;
+                    });
+                    
+                    function restoreTabContent(tabId) {
+                        const tab = document.getElementById(tabId);
+                        if (tab && originalContents[tabId]) {
+                            tab.innerHTML = originalContents[tabId];
+                            attachCardHandlers(tab);
+                        }
+                    }
+                    
+                    function attachCardHandlers(tab) {
+                        tab.querySelectorAll('.video-card-v').forEach(card => {
+                            const newCard = card.cloneNode(true);
+                            card.parentNode.replaceChild(newCard, card);
+                            
+                            newCard.addEventListener('click', () => {
+                                const videoPath = newCard.getAttribute('data-video-path');
+                                if (!videoPath) return;
+                                
+                                const parentTab = newCard.closest('.tab-content-v');
+                                if (!parentTab) return;
+                                
+                                parentTab.innerHTML = `
+                                    <div class="video-player-v">
+                                        <video controls autoplay>
+                                            <source src="${videoPath}" type="video/mp4">
+                                        </video>
+                                    </div>
+                                    <button class="back-btn-v">← Назад к списку</button>
+                                `;
+                                
+                                parentTab.querySelector('.back-btn-v').onclick = () => restoreTabContent(parentTab.id);
+                            });
+                        });
+                    }
+                    
+                    document.querySelectorAll('.tab-btn-v').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            const tabId = btn.getAttribute('data-tab');
+                            
+                            for (const id in originalContents) {
+                                const tab = document.getElementById(id);
+                                if (tab && originalContents[id] && tab.innerHTML !== originalContents[id]) {
+                                    tab.innerHTML = originalContents[id];
+                                    attachCardHandlers(tab);
+                                }
+                            }
+                            
+                            document.querySelectorAll('.tab-btn-v').forEach(b => b.classList.remove('active'));
+                            document.querySelectorAll('.tab-content-v').forEach(c => c.classList.remove('active'));
+                            
+                            btn.classList.add('active');
+                            const activeTab = document.getElementById(tabId);
+                            if (activeTab) {
+                                activeTab.classList.add('active');
+                                if (activeTab.innerHTML !== originalContents[tabId]) {
+                                    activeTab.innerHTML = originalContents[tabId];
+                                    attachCardHandlers(activeTab);
+                                }
+                            }
+                        });
+                    });
+                    
+                    document.querySelectorAll('.tab-content-v').forEach(tab => {
+                        attachCardHandlers(tab);
+                    });
+                })();
+            </script>
+        </div>
+    </div>
+    
+    <!-- Графика для курсов -->
+    <div class="block-white">
+        <div class="courses-container">
+            
+            <div style="margin-bottom: 3rem;">
+                <div style="display: inline-block; background: rgba(238,114,144,0.1); padding: 0.3rem 1rem; border-radius: 40px; margin-bottom: 1rem;">
+                    <div style="font-size: 0.7rem; letter-spacing: 2px; color: #EE7290; text-transform: uppercase; font-weight: 500;">графика для курсов</div>
+                </div>
+                <div class="visual-title">Визуальные учебные материалы<br>для SimpleOne</div>
+                <div style="width: 60px; height: 2px; background: #EE7290; margin-top: 1rem;"></div>
+                <div style="font-size: 0.9rem; color: #666; margin-top: 1rem; max-width: 600px;">
+                    Инфографика, презентации и иллюстрации для разных курсов — от базовых до продвинутых курсов SimpleOne.
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 3rem;">
+                <div style="font-size: 0.75rem; letter-spacing: 2px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">презентации</div>
+                <div class="carousel-container">
+                    <button class="carousel-button prev" id="prevBtn">‹</button>
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide"><img src="images/JUUVGE2.png" alt="SimpleOne 1"></div>
+                        <div class="carousel-slide"><img src="images/XeJH6gO.png" alt="SimpleOne 2"></div>
+                        <div class="carousel-slide"><img src="images/vMFKBIo.png" alt="SimpleOne 3"></div>
+                        <div class="carousel-slide"><img src="images/2BPBnOr.png" alt="SimpleOne 4"></div>
+                        <div class="carousel-slide"><img src="images/e3tgAFR.png" alt="SimpleOne 5"></div>
+                        <div class="carousel-slide"><img src="images/EItpuZH.png" alt="SimpleOne 6"></div>
+                        <div class="carousel-slide"><img src="images/2gWS3uh.png" alt="SimpleOne 7"></div>
+                    </div>
+                    <button class="carousel-button next" id="nextBtn">›</button>
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+                <p class="presentation-caption" style="margin-top: 1rem; font-size: 0.75rem; color: #666; text-align: center;">Презентационные слайды для одного из курсов SimpleOne</p>
+            </div>
+            
+            <div style="font-size: 0.75rem; letter-spacing: 2px; color: #EE7290; text-transform: uppercase; margin-bottom: 1rem;">инфографика</div>
+            
+            <div class="horizontal-accordion">
+                <div class="hor-item">
+                    <div class="hor-item-content" onclick="window.openModal('images/yOBspGz.png')">
+                        <div class="hor-item-title">Портрет клиента ITSM</div>
+                        <div class="hor-item-desc">Компании-покупатели: их сектора экономики и потребности, которые закрывает приложение ITSM</div>
+                    </div>
+                </div>
+                <div class="hor-item">
+                    <div class="hor-item-content" onclick="window.openModal('images/FIBpwl2.jpeg')">
+                        <div class="hor-item-title">Обучение партнёров</div>
+                        <div class="hor-item-desc">Этапы обучения: от подачи заявки до сертификации</div>
+                    </div>
+                </div>
+                <div class="hor-item">
+                    <div class="hor-item-content" onclick="window.openModal('images/6hW3N2G.jpeg')">
+                        <div class="hor-item-title">Статусы партнёров</div>
+                        <div class="hor-item-desc">Уровни партнёрства и преимущества каждого из них</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="infographic-hint" style="font-size: 0.75rem; color: #666; margin-bottom: 1rem; text-align: center;">
+                Нажмите на карточку, чтобы открыть в полном размере
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="imageModal" class="modal">
+    <span class="close-modal" onclick="window.closeModal()">&times;</span>
+    <img class="modal-content" id="modalImage">
+</div>
+
+<script>
+    window.openModal = function(imgSrc) {
+        var modal = document.getElementById('imageModal');
+        var img = document.getElementById('modalImage');
+        if (modal && img && imgSrc) {
+            modal.style.display = 'flex';
+            img.src = imgSrc;
+            document.body.style.overflow = 'hidden';
+        }
+    }
+    
+    window.closeModal = function() {
+        var modal = document.getElementById('imageModal');
+        if (modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+    
+    window.onclick = function(event) {
+        var modal = document.getElementById('imageModal');
+        if (event.target === modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+    
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            var modal = document.getElementById('imageModal');
+            if (modal && modal.style.display === 'flex') {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    });
+    
+    (function initCarousel() {
+        const track = document.getElementById('carouselTrack');
+        const slides = track ? Array.from(track.children) : [];
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const dotsContainer = document.getElementById('carouselDots');
+        let currentIndex = 0;
+        
+        if (!track || !slides.length) return;
+        
+        function updateSlidePosition() {
+            track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+            updateDots();
+        }
+        
+        function updateDots() {
+            if (!dotsContainer) return;
+            Array.from(dotsContainer.children).forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+        
+        function createDots() {
+            if (!dotsContainer) return;
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, index) => {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                if (index === currentIndex) dot.classList.add('active');
+                dot.addEventListener('click', () => {
+                    currentIndex = index;
+                    updateSlidePosition();
+                });
+                dotsContainer.appendChild(dot);
+            });
+        }
+        
+        if (nextBtn && prevBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (currentIndex < slides.length - 1) {
+                    currentIndex++;
+                    updateSlidePosition();
+                }
+            });
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateSlidePosition();
+                }
+            });
+        }
+        
+        createDots();
+        updateSlidePosition();
+    })();
+    
+
+    
+    // Добавляем стили для tech-item
+    const style = document.createElement('style');
+    style.textContent = `
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .tech-item { font-size: 0.7rem; background: none; padding: 0; color: #EE7290; font-weight: 500; }
+        .tech-item::before { content: '/'; margin-right: 0.3rem; color: #cccccc; }
+        .section-title { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2rem; text-transform: uppercase; display: inline-block; border-bottom: 4px solid #EE7290; padding-bottom: 0.5rem; }
+    `;
+    document.head.appendChild(style);
+</script>
+
+</body>
+</html>
